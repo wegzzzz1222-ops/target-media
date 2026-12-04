@@ -610,6 +610,7 @@
     color: var(--ice); font-size: var(--fs-small); line-height: 1.9;
   }
   .form-status{ margin-top: 1rem; color: var(--glow); font-weight: 600; font-size: var(--fs-small); min-height: 1.6em; }
+  .gate-card{ max-width: 26rem; }
 
   [hidden]{ display: none !important; }
 
@@ -904,6 +905,32 @@
 
 </div><!-- /siteView -->
 
+<!-- ================= ADMIN GATE ================= -->
+<section class="admin" id="adminGateView" hidden>
+  <div class="wrap">
+    <a class="admin-back" href="#top">→ العودة للموقع</a>
+    <span class="sec-index">ADMIN</span>
+    <h2>دخول الإدارة</h2>
+    <p class="sub">صفحة الإدارة مقفولة — سجّل دخولك باسم المستخدم وكلمة السر عشان توصل لأدوات إدارة الموقع.</p>
+    <div class="acard gate-card">
+      <form id="gateForm">
+        <div class="field">
+          <label for="gateUser">اسم المستخدم</label>
+          <input id="gateUser" name="username" type="text" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="gatePass">كلمة السر</label>
+          <input id="gatePass" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-sky" type="submit">دخول</button>
+        </div>
+        <p class="form-status" id="gateStatus" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- ================= ADMIN ================= -->
 <section class="admin" id="adminView" hidden>
   <div class="wrap">
@@ -1123,13 +1150,20 @@
     });
   }
 
-  /* ================= ADMIN VIEW SWITCHING (#admin) ================= */
+  /* ================= ADMIN VIEW SWITCHING (#admin) + LOGIN GATE ================= */
   var siteView = document.getElementById('siteView');
   var adminView = document.getElementById('adminView');
+  var gateView = document.getElementById('adminGateView');
   var waFloat = document.getElementById('waFloat');
+  var ADMIN_GATE_HASH = 'b8ed9b07630447312683f1fa001d0d133ec0951190f6ddec090fdad539e93d06';
+  function adminUnlocked() {
+    try { return window.sessionStorage.getItem('tmAdminGate') === 'open'; } catch (e) { return false; }
+  }
   function syncView() {
     var isAdmin = window.location.hash === '#admin';
-    if (adminView) adminView.hidden = !isAdmin;
+    var unlocked = isAdmin && adminUnlocked();
+    if (adminView) adminView.hidden = !unlocked;
+    if (gateView) gateView.hidden = !(isAdmin && !unlocked);
     if (siteView) siteView.hidden = isAdmin;
     if (waFloat) waFloat.hidden = isAdmin;
     if (isAdmin) {
@@ -1140,6 +1174,33 @@
     }
   }
   window.addEventListener('hashchange', syncView);
+
+  /* ================= ADMIN GATE: LOGIN FORM ================= */
+  var gateForm = document.getElementById('gateForm');
+  var gateStatus = document.getElementById('gateStatus');
+  if (gateForm) {
+    gateForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var u = document.getElementById('gateUser').value;
+      var p = document.getElementById('gatePass').value;
+      var bytes = new TextEncoder().encode(u + ':' + p);
+      window.crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
+        var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) {
+          return ('0' + b.toString(16)).slice(-2);
+        }).join('');
+        if (hex === ADMIN_GATE_HASH) {
+          try { window.sessionStorage.setItem('tmAdminGate', 'open'); } catch (e) { /* ignore */ }
+          if (gateStatus) gateStatus.textContent = '';
+          gateForm.reset();
+          syncView();
+        } else if (gateStatus) {
+          gateStatus.textContent = 'اسم المستخدم أو كلمة السر غير صحيحة — حاول مرة تانية.';
+        }
+      }, function () {
+        if (gateStatus) gateStatus.textContent = 'حصلت مشكلة أثناء التحقق — حاول مرة تانية.';
+      });
+    });
+  }
 
   /* ================= COPY BUTTONS ================= */
   function copyText(text, btn) {
