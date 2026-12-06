@@ -627,7 +627,27 @@ footer.site .cr{font-size:12px;color:var(--bone-faint);line-height:1.9}
               <filter id="softs" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation=".45"/></filter>
             </defs>
             <g id="starfield" opacity="0" aria-hidden="true"></g>
-            <path d="M 380 192 A 180 180 0 0 0 20 192" fill="none" stroke="rgba(244,237,227,.12)" stroke-width="2"/>
+            <!-- v3.6: the arc is drawn as Saturn's rings — a band of concentric
+                 arcs on the SAME semicircle (centre 200,192): a dense bright
+                 B-band the body rides on, one empty Cassini division, a faint
+                 C-band inside. The dim group is the rings in shadow; the lit
+                 group is the elapsed part of the day, dashed by the same
+                 progress value as #arcpath (see .ringlit in the live module). -->
+            <g fill="none" stroke="#F4EDE3" aria-hidden="true">
+              <path d="M 380 192 A 180 180 0 0 0 20 192" stroke-width="3" stroke-opacity=".13"/>
+              <path d="M 376.5 192 A 176.5 176.5 0 0 0 23.5 192" stroke-width="2.2" stroke-opacity=".10"/>
+              <path d="M 373.5 192 A 173.5 173.5 0 0 0 26.5 192" stroke-width="1.3" stroke-opacity=".08"/>
+              <path d="M 366 192 A 166 166 0 0 0 34 192" stroke-width="1.8" stroke-opacity=".07"/>
+              <path d="M 362.5 192 A 162.5 162.5 0 0 0 37.5 192" stroke-width="1.1" stroke-opacity=".055"/>
+              <path d="M 359.5 192 A 159.5 159.5 0 0 0 40.5 192" stroke-width=".7" stroke-opacity=".045"/>
+            </g>
+            <g fill="none" stroke="url(#arcg)" stroke-linecap="round" aria-hidden="true">
+              <path class="ringlit" d="M 376.5 192 A 176.5 176.5 0 0 0 23.5 192" stroke-width="2.2" stroke-opacity=".95" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+              <path class="ringlit" d="M 373.5 192 A 173.5 173.5 0 0 0 26.5 192" stroke-width="1.3" stroke-opacity=".8" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+              <path class="ringlit" d="M 366 192 A 166 166 0 0 0 34 192" stroke-width="1.8" stroke-opacity=".55" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+              <path class="ringlit" d="M 362.5 192 A 162.5 162.5 0 0 0 37.5 192" stroke-width="1.1" stroke-opacity=".42" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+              <path class="ringlit" d="M 359.5 192 A 159.5 159.5 0 0 0 40.5 192" stroke-width=".7" stroke-opacity=".32" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+            </g>
             <path id="arcpath" d="M 380 192 A 180 180 0 0 0 20 192" fill="none" stroke="url(#arcg)" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
             <g id="bodyglow" transform="translate(380 192)" aria-hidden="true">
               <g id="corona">
@@ -1143,6 +1163,7 @@ footer.site .cr{font-size:12px;color:var(--bone-faint);line-height:1.9}
           moonLook = document.getElementById('moonlook'),
           corona = document.getElementById('corona'),
           arc = document.getElementById('arcpath'),
+          ringLits = document.querySelectorAll('.ringlit'),
           statEl = document.getElementById('livestat'),
           statTxt = document.getElementById('livestatTxt');
       if(!dot || !arc) return;
@@ -1278,7 +1299,10 @@ footer.site .cr{font-size:12px;color:var(--bone-faint);line-height:1.9}
         var tr = 'translate(' + cx + ' ' + cy + ')';
         if(disc) disc.setAttribute('transform', tr);
         if(glow) glow.setAttribute('transform', tr);
-        arc.style.strokeDashoffset = (100 * (1 - p)).toFixed(2);
+        var doff = (100 * (1 - p)).toFixed(2);
+        arc.style.strokeDashoffset = doff;
+        /* v3.6: every lit ring in the Saturn band elapses with the same p */
+        for(var ri = 0; ri < ringLits.length; ri++) ringLits[ri].style.strokeDashoffset = doff;
         paintBody(p);
       }
       function travel(){
