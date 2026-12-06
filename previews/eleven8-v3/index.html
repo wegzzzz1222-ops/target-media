@@ -276,6 +276,9 @@ h2 .outline{color:var(--bone)}
 .arc-label.mid{left:-8px;right:auto;transform:none;text-align:left}
 #sunhalo{transform-origin:center;transform-box:fill-box;animation:sunhalo 2.6s ease-in-out infinite}
 @keyframes sunhalo{0%,100%{opacity:.14;transform:scale(.8)}50%{opacity:.3;transform:scale(1.15)}}
+#starfield{transition:opacity 1.4s ease}
+#starfield .tw{animation:twinkle 3.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
 .livestat{margin-top:clamp(22px,3.6vw,32px);display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;
   font-size:clamp(15px,2.6vw,19px);font-weight:800;color:var(--bone)}
 .livestat .livedot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none;animation:pulse 2.2s var(--ease) infinite}
@@ -284,7 +287,7 @@ h2 .outline{color:var(--bone)}
 .daycard.today{border-color:rgba(255,150,50,.55);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,150,50,.22),inset 0 1px 0 rgba(255,255,255,.05)}
 .daycard.today::after{content:'النهاردة';position:absolute;top:16px;inset-inline-end:18px;font-size:11px;font-weight:800;
   color:#1A0E02;background:var(--amber);border-radius:999px;padding:4px 11px}
-@media (prefers-reduced-motion:reduce){#sunhalo,.livestat .livedot{animation:none}}
+@media (prefers-reduced-motion:reduce){#sunhalo,.livestat .livedot,#starfield .tw{animation:none}}
 
 /* ================= v3.3 — THE SITE LIVES ON THE GYM'S CLOCK ================= */
 /* hero live status: the truth about RIGHT NOW, in the first screen */
@@ -584,7 +587,12 @@ footer.site .cr{font-size:12px;color:var(--bone-faint);line-height:1.9}
                 <stop offset=".78" stop-color="#C85E10"/>
                 <stop offset="1" stop-color="#6E3A0E"/>
               </linearGradient>
+              <mask id="moonmask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="400" height="210">
+                <circle id="mmbase" r="8.5" cx="380" cy="192" fill="#fff"/>
+                <circle id="mmshadow" r="6.6" cx="395" cy="192" fill="#000"/>
+              </mask>
             </defs>
+            <g id="starfield" opacity="0" aria-hidden="true"></g>
             <path d="M 380 192 A 180 180 0 0 0 20 192" fill="none" stroke="rgba(244,237,227,.12)" stroke-width="2"/>
             <path id="arcpath" d="M 380 192 A 180 180 0 0 0 20 192" fill="none" stroke="url(#arcg)" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
             <circle id="sunhalo" r="17" cx="380" cy="192" fill="#FF9A3D" opacity=".2"/>
@@ -1054,6 +1062,78 @@ footer.site .cr{font-size:12px;color:var(--bone-faint);line-height:1.9}
           statEl = document.getElementById('livestat'),
           statTxt = document.getElementById('livestatTxt');
       if(!dot || !arc) return;
+      /* ---------- v3.4: the body turns moon as night comes (Ahmed's idea) ----------
+         The same time state tells one more truth: sun by day -> crescent ->
+         pale moon, with stars fading in around it. The sunset anchor is the
+         arc's own «الغروب — آخر نور» label, measured off the figure at runtime. */
+      var starsG = document.getElementById('starfield'),
+          mmBase = document.getElementById('mmbase'),
+          mmShadow = document.getElementById('mmshadow'),
+          lastState = 'open',
+          DUSK_P = 0.77;
+      try{
+        var duskLbl = document.querySelector('.arc-label.dusk'),
+            figEl = document.querySelector('.arcbox figure');
+        if(duskLbl && figEl){
+          var fr = figEl.getBoundingClientRect(), lr = duskLbl.getBoundingClientRect();
+          if(fr.width > 0 && fr.height > 0){
+            var vx = ((lr.left + lr.width / 2) - fr.left) / fr.width * 400,
+                vy = ((lr.top + lr.height / 2) - fr.top) / fr.height * 210,
+                pp = Math.atan2(192 - vy, vx - 200) / Math.PI;
+            if(pp > 0.6 && pp < 0.88) DUSK_P = pp;
+          }
+        }
+      }catch(e2){ /* fallback 0.77 stands */ }
+      if(starsG){
+        var seed = 987654321, starHtml = '';
+        var rnd = function(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+        for(var si = 0; si < 56; si++){
+          var sx = (14 + rnd() * 372).toFixed(1), sy = (4 + rnd() * 146).toFixed(1),
+              sr = (0.5 + rnd() * 0.9).toFixed(2), so = (0.35 + rnd() * 0.55).toFixed(2),
+              tw = rnd() < 0.28;
+          starHtml += '<circle cx="' + sx + '" cy="' + sy + '" r="' + sr + '" fill="#E9EEF7" fill-opacity="' + so + '"' +
+            (tw ? ' class="tw" style="animation-duration:' + (2.4 + rnd() * 2.4).toFixed(1) + 's;animation-delay:-' + (rnd() * 4).toFixed(1) + 's"' : '') + '/>';
+        }
+        starsG.innerHTML = starHtml;
+      }
+      function mixc(a, b, t){
+        return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' + Math.round(a[1] + (b[1] - a[1]) * t) + ',' + Math.round(a[2] + (b[2] - a[2]) * t) + ')';
+      }
+      function mixa(a, b, t, alpha){
+        return 'rgba(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' + Math.round(a[1] + (b[1] - a[1]) * t) + ',' + Math.round(a[2] + (b[2] - a[2]) * t) + ',' + alpha.toFixed(2) + ')';
+      }
+      function nightOf(p){
+        if(lastState !== 'open') return 1;
+        var a = DUSK_P - 0.17, b = DUSK_P + 0.08;
+        if(p <= a) return 0;
+        if(p >= b) return 1;
+        var t = (p - a) / (b - a);
+        return t * t * (3 - 2 * t);
+      }
+      function paintBody(p){
+        var n = nightOf(p), dim = lastState !== 'open';
+        dot.setAttribute('fill', mixc([255, 178, 94], [233, 238, 247], n));
+        dot.style.opacity = dim ? '.55' : '1';
+        dot.style.filter = 'drop-shadow(0 0 ' + (10 - 5 * n).toFixed(1) + 'px ' +
+          mixa([255, 150, 50], [190, 205, 235], n, (0.9 - 0.4 * n) * (dim ? 0.5 : 1)) + ')';
+        if(halo){
+          halo.setAttribute('fill', mixc([255, 154, 61], [175, 194, 228], n));
+          halo.setAttribute('r', (17 - 5 * n).toFixed(1));
+        }
+        if(mmBase && mmShadow){
+          if(n > 0.02){
+            var bcx = parseFloat(dot.getAttribute('cx')) || 380,
+                bcy = parseFloat(dot.getAttribute('cy')) || 192;
+            mmBase.setAttribute('cx', bcx.toFixed(1)); mmBase.setAttribute('cy', bcy.toFixed(1));
+            mmShadow.setAttribute('cx', (bcx + 15 * Math.cos(Math.PI * n)).toFixed(1));
+            mmShadow.setAttribute('cy', (bcy - 3 * Math.sin(Math.PI * n)).toFixed(1));
+            dot.setAttribute('mask', 'url(#moonmask)');
+          } else {
+            dot.removeAttribute('mask');
+          }
+        }
+        if(starsG) starsG.style.opacity = (n * (dim ? 0.9 : 1)).toFixed(2);
+      }
       var AR_D = '٠١٢٣٤٥٦٧٨٩';
       function arNum(n){ return String(n).replace(/[0-9]/g, function(d){ return AR_D[+d]; }); }
       function pad2(n){ return (n < 10 ? '0' : '') + n; }
@@ -1112,6 +1192,7 @@ footer.site .cr{font-size:12px;color:var(--bone-faint);line-height:1.9}
         dot.setAttribute('cx', cx); dot.setAttribute('cy', cy);
         if(halo){ halo.setAttribute('cx', cx); halo.setAttribute('cy', cy); }
         arc.style.strokeDashoffset = (100 * (1 - p)).toFixed(2);
+        paintBody(p);
       }
       function travel(){
         if(reduced || target <= 0){ setSun(target); arrived = true; return; }
@@ -1135,9 +1216,8 @@ footer.site .cr{font-size:12px;color:var(--bone-faint);line-height:1.9}
         var mT = document.getElementById('arcMidTime'); if(mT) mT.textContent = timeFmt((st.open + st.close) / 2);
         var dc = document.getElementById(now.wd === 5 ? 'dc2' : 'dc1'); if(dc) dc.classList.add('today');
         var dim = st.state !== 'open';
-        dot.style.opacity = dim ? '.45' : '1';
-        dot.style.filter = dim ? 'drop-shadow(0 0 4px rgba(255,150,50,.45))' : 'drop-shadow(0 0 10px rgba(255,150,50,.9))';
-        if(halo) halo.style.opacity = dim ? '.35' : '';
+        lastState = st.state;
+        paintBody(st.progress);
         if(statEl) statEl.classList.toggle('off', dim);
         if(statTxt) statTxt.textContent = statusText(now.wd, now.mins);
         /* v3.3 — the whole site lives on the gym's clock: publish the live
