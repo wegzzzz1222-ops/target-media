@@ -274,6 +274,17 @@ h2 .outline{color:var(--bone)}
 .arc-label.dawn{right:-8px;left:auto;transform:none;text-align:right}
 .arc-label.dusk{color:var(--amber-soft)}
 .arc-label.mid{left:-8px;right:auto;transform:none;text-align:left}
+#sunhalo{transform-origin:center;transform-box:fill-box;animation:sunhalo 2.6s ease-in-out infinite}
+@keyframes sunhalo{0%,100%{opacity:.14;transform:scale(.8)}50%{opacity:.3;transform:scale(1.15)}}
+.livestat{margin-top:clamp(22px,3.6vw,32px);display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;
+  font-size:clamp(15px,2.6vw,19px);font-weight:800;color:var(--bone)}
+.livestat .livedot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none;animation:pulse 2.2s var(--ease) infinite}
+.livestat.off{color:var(--bone-dim)}
+.livestat.off .livedot{background:var(--bone-dim);animation:none}
+.daycard.today{border-color:rgba(255,150,50,.55);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,150,50,.22),inset 0 1px 0 rgba(255,255,255,.05)}
+.daycard.today::after{content:'النهاردة';position:absolute;top:16px;inset-inline-end:18px;font-size:11px;font-weight:800;
+  color:#1A0E02;background:var(--amber);border-radius:999px;padding:4px 11px}
+@media (prefers-reduced-motion:reduce){#sunhalo,.livestat .livedot{animation:none}}
 .daystack{position:relative;display:grid;gap:20px;margin-top:clamp(38px,7vh,64px);padding-bottom:8vh;max-width:880px}
 .daycard{position:sticky;top:13vh;border-radius:22px;padding:30px 26px;min-height:300px;
   display:flex;flex-direction:column;justify-content:center;
@@ -558,13 +569,15 @@ footer.site .cr{font-size:12px;color:var(--bone-faint);line-height:1.9}
             </defs>
             <path d="M 380 192 A 180 180 0 0 0 20 192" fill="none" stroke="rgba(244,237,227,.12)" stroke-width="2"/>
             <path id="arcpath" d="M 380 192 A 180 180 0 0 0 20 192" fill="none" stroke="url(#arcg)" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+            <circle id="sunhalo" r="17" cx="380" cy="192" fill="#FF9A3D" opacity=".2"/>
             <circle id="sundot" r="8" cx="380" cy="192" fill="#FFB25E" style="filter:drop-shadow(0 0 10px rgba(255,150,50,.9))"/>
           </svg>
-          <span class="arc-label dawn" style="bottom:-6px"><b>٨:٠٠ صباحًا</b>أول نور</span>
-          <span class="arc-label" style="top:-14px;left:50%"><b>١٢:٠٠ ظهرًا</b>نص اليوم</span>
+          <span class="arc-label dawn" style="bottom:-6px"><b id="arcOpenTime">٨:٠٠ صباحًا</b>أول نور</span>
+          <span class="arc-label" style="top:-14px;left:50%"><b id="arcMidTime">٤:٠٠ مساءً</b>نص اليوم</span>
           <span class="arc-label dusk" style="top:34%;left:16%"><b>الغروب</b>آخر نور</span>
-          <span class="arc-label mid" style="bottom:-6px"><b>١٢:٠٠ منتصف الليل</b>بنقفل</span>
+          <span class="arc-label mid" style="bottom:-6px"><b id="arcCloseTime">١٢:٠٠ منتصف الليل</b>— بيقفل</span>
         </figure>
+        <p class="livestat" id="livestat"><span class="livedot" aria-hidden="true"></span><span id="livestatTxt">السبت — الخميس: ٨:٠٠ صباحًا — ١٢:٠٠ منتصف الليل · الجمعة: ٢:٠٠ ظهرًا — ١٠:٠٠ مساءً</span></p>
       </div>
 
       <div class="daystack">
@@ -1002,6 +1015,118 @@ footer.site .cr{font-size:12px;color:var(--bone-faint);line-height:1.9}
     }, {passive: true});
   }
 
+  /* ---------- LIVE SUN: the day arc runs on real Cairo time ----------
+     Vanilla + always on (works with no GSAP / reduced motion too).
+     Fully self-guarded: any failure leaves the static hours in place. */
+  (function(){
+    try{
+      var dot = document.getElementById('sundot'),
+          halo = document.getElementById('sunhalo'),
+          arc = document.getElementById('arcpath'),
+          statEl = document.getElementById('livestat'),
+          statTxt = document.getElementById('livestatTxt');
+      if(!dot || !arc) return;
+      var AR_D = '٠١٢٣٤٥٦٧٨٩';
+      function arNum(n){ return String(n).replace(/[0-9]/g, function(d){ return AR_D[+d]; }); }
+      function pad2(n){ return (n < 10 ? '0' : '') + n; }
+      function timeFmt(mins){
+        var h24 = Math.floor(mins / 60) % 24, mm = mins % 60, suffix;
+        if(mins >= 1440 || h24 === 0) suffix = 'منتصف الليل';
+        else if(h24 < 12) suffix = 'صباحًا';
+        else if(h24 <= 14) suffix = 'ظهرًا';
+        else suffix = 'مساءً';
+        var h12 = h24 % 12; if(h12 === 0) h12 = 12;
+        return arNum(h12) + ':' + arNum(pad2(mm)) + ' ' + suffix;
+      }
+      function durFmt(totalMin){
+        if(totalMin <= 0) return 'أقل من دقيقة';
+        var h = Math.floor(totalMin / 60), m = totalMin % 60, parts = [];
+        if(h){
+          if(h === 1) parts.push('ساعة واحدة');
+          else if(h === 2) parts.push('ساعتين');
+          else if(h <= 10) parts.push(arNum(h) + ' ساعات');
+          else parts.push(arNum(h) + ' ساعة');
+        }
+        if(m){
+          if(m === 1) parts.push('دقيقة واحدة');
+          else if(m === 2) parts.push('دقيقتين');
+          else if(m <= 10) parts.push(arNum(m) + ' دقايق');
+          else parts.push(arNum(m) + ' دقيقة');
+        }
+        return parts.join(' و');
+      }
+      function gymSchedule(wd){ return wd === 5 ? {open: 840, close: 1320} : {open: 480, close: 1440}; }
+      function sunState(wd, mins){
+        var s = gymSchedule(wd);
+        if(mins < s.open) return {state: 'before', progress: 0, open: s.open, close: s.close, remain: s.open - mins};
+        if(mins < s.close) return {state: 'open', progress: (mins - s.open) / (s.close - s.open), open: s.open, close: s.close, remain: s.close - mins};
+        return {state: 'closed', progress: 1, open: s.open, close: s.close, tomorrowOpen: gymSchedule((wd + 1) % 7).open};
+      }
+      function statusText(wd, mins){
+        var st = sunState(wd, mins);
+        if(st.state === 'open') return 'مفتوح دلوقتي — فاضل ' + durFmt(st.remain) + ' ونقفل';
+        if(st.state === 'before') return 'بنفتح النهاردة الساعة ' + timeFmt(st.open) + ' — فاضل ' + durFmt(st.remain);
+        return 'قفلنا النهاردة — بنفتح بكرة الساعة ' + timeFmt(st.tomorrowOpen);
+      }
+      function cairoNow(){
+        var parts = {};
+        new Intl.DateTimeFormat('en-GB', {timeZone: 'Africa/Cairo', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'})
+          .formatToParts(new Date()).forEach(function(p){ parts[p.type] = p.value; });
+        var map = {Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6};
+        if(!(parts.weekday in map)) return null;
+        return {wd: map[parts.weekday], mins: parseInt(parts.hour, 10) * 60 + parseInt(parts.minute, 10)};
+      }
+      var target = 0, arrived = false, travelling = false;
+      function setSun(p){
+        var th = Math.PI * p,
+            cx = (200 + 180 * Math.cos(th)).toFixed(1),
+            cy = (192 - 180 * Math.sin(th)).toFixed(1);
+        dot.setAttribute('cx', cx); dot.setAttribute('cy', cy);
+        if(halo){ halo.setAttribute('cx', cx); halo.setAttribute('cy', cy); }
+        arc.style.strokeDashoffset = (100 * (1 - p)).toFixed(2);
+      }
+      function travel(){
+        if(reduced || target <= 0){ setSun(target); arrived = true; return; }
+        travelling = true;
+        var t0 = null, dur = 1200;
+        function step(ts){
+          if(!t0) t0 = ts;
+          var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+          setSun(target * e);
+          if(k < 1) requestAnimationFrame(step);
+          else { travelling = false; arrived = true; }
+        }
+        requestAnimationFrame(step);
+      }
+      function refresh(){
+        var now = cairoNow(); if(!now) return;
+        var st = sunState(now.wd, now.mins);
+        target = st.progress;
+        var oT = document.getElementById('arcOpenTime'); if(oT) oT.textContent = timeFmt(st.open);
+        var cT = document.getElementById('arcCloseTime'); if(cT) cT.textContent = timeFmt(st.close);
+        var mT = document.getElementById('arcMidTime'); if(mT) mT.textContent = timeFmt((st.open + st.close) / 2);
+        var dc = document.getElementById(now.wd === 5 ? 'dc2' : 'dc1'); if(dc) dc.classList.add('today');
+        var dim = st.state !== 'open';
+        dot.style.opacity = dim ? '.45' : '1';
+        dot.style.filter = dim ? 'drop-shadow(0 0 4px rgba(255,150,50,.45))' : 'drop-shadow(0 0 10px rgba(255,150,50,.9))';
+        if(halo) halo.style.opacity = dim ? '.35' : '';
+        if(statEl) statEl.classList.toggle('off', dim);
+        if(statTxt) statTxt.textContent = statusText(now.wd, now.mins);
+        if(arrived && !travelling) setSun(target);
+      }
+      refresh(); /* labels + status are right from first paint; the sun waits at dawn */
+      var box = document.querySelector('.arcbox');
+      if(box && 'IntersectionObserver' in window){
+        var io2 = new IntersectionObserver(function(entries){
+          if(entries[0].isIntersecting){ travel(); io2.disconnect(); }
+        }, {threshold: 0.3});
+        io2.observe(box);
+      } else { travel(); }
+      setInterval(refresh, 30000);
+      document.addEventListener('visibilitychange', function(){ if(!document.hidden) refresh(); });
+    }catch(e){ /* static hours remain — the chapter never blanks */ }
+  })();
+
   if(!hasGsap) return;
   gsap.registerPlugin(ScrollTrigger);
 
@@ -1089,16 +1214,6 @@ footer.site .cr{font-size:12px;color:var(--bone-faint);line-height:1.9}
     onEnter: function(){ bIn.classList.add('on'); bOut.classList.remove('on'); },
     onLeaveBack: function(){ bOut.classList.add('on'); bIn.classList.remove('on'); }
   });
-
-  /* ---------- day arc: the sun travels while you scroll ---------- */
-  var dot = document.getElementById('sundot');
-  gsap.fromTo('#arcpath', {strokeDashoffset: 100}, {strokeDashoffset: 0, ease: 'none',
-    scrollTrigger: {trigger: '.arcbox', start: 'top 82%', end: 'bottom 45%', scrub: 0.6,
-      onUpdate: function(self){
-        var th = Math.PI * self.progress;
-        dot.setAttribute('cx', (200 + 180 * Math.cos(th)).toFixed(1));
-        dot.setAttribute('cy', (192 - 180 * Math.sin(th)).toFixed(1));
-      }}});
 
   /* ---------- day cards: sticky stack, first card dims under the second ---------- */
   gsap.to('#dc1', {scale: 0.94, filter: 'brightness(0.55)', ease: 'none',
