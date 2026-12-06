@@ -261,6 +261,46 @@
   .js .reveal{ opacity:0; transform:translateY(26px); transition:opacity .9s var(--ease), transform .9s var(--ease); transition-delay:var(--rd, 0s); }
   .js .reveal.in{ opacity:1; transform:none; }
 
+  /* ---------- analytics strip ---------- */
+  .analytics{
+    position:relative; z-index:1; padding:0 40px 96px;
+    background:linear-gradient(180deg, var(--bg) 0%, var(--bg2) 55%, var(--bg) 100%);
+  }
+  .analytics-inner{ max-width:1180px; margin:0 auto; }
+  .chart-card{
+    border:1px solid var(--border-soft); border-radius:20px; overflow:hidden;
+    background:linear-gradient(165deg, rgba(23,69,110,.30), rgba(6,13,26,.9) 60%);
+    padding:30px 32px 24px;
+  }
+  .chart-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-bottom:14px; }
+  .chart-head h2{ font-size:clamp(24px, 3vw, 34px); font-weight:900; line-height:1.5; }
+  .chart-head p{ color:var(--muted); font-size:15px; max-width:460px; }
+  .chart-badge{
+    font-size:13px; font-weight:700; color:var(--ice); white-space:nowrap;
+    border:1px solid var(--border-soft); border-radius:999px; padding:6px 14px; background:rgba(98,182,242,.07);
+  }
+  .chart{ direction:ltr; }
+  .chart svg{ width:100%; height:auto; display:block; }
+  .chart .grid{ stroke:rgba(98,182,242,.13); stroke-width:1; }
+  .chart .area{ fill:url(#areaFill); opacity:.55; }
+  .chart .bar{ fill:rgba(98,182,242,.30); }
+  .chart .line{ fill:none; stroke:url(#lineGrad); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  .chart .dot{ fill:#04070d; stroke:var(--ice); stroke-width:2.5; }
+  .chart .wk{ fill:var(--muted); font-family:"Cairo", sans-serif; font-size:12.5px; font-weight:600; }
+  .js .chart .line{ stroke-dasharray:100; stroke-dashoffset:100; }
+  .js .chart .area{ opacity:0; transition:opacity 1.2s ease 1s; }
+  .js .chart .bar{ transform:scaleY(0); transform-origin:bottom; transform-box:fill-box; transition:transform 1s var(--ease); }
+  .js .chart .dot{ opacity:0; transition:opacity .4s ease; }
+  .js .chart.in .line{ stroke-dashoffset:0; transition:stroke-dashoffset 2.1s var(--ease) .15s; }
+  .js .chart.in .area{ opacity:.55; }
+  .js .chart.in .bar{ transform:scaleY(1); }
+  .js .chart.in .dot{ opacity:1; }
+  .chart-foot{
+    display:flex; gap:14px; flex-wrap:wrap; margin-top:16px; color:var(--muted);
+    font-size:14px; font-weight:600;
+  }
+  .chart-foot b{ color:#fff; font-weight:900; }
+
   /* ---------- mini footer ---------- */
   .mini{
     position:relative; z-index:1; border-top:1px solid var(--border-soft);
@@ -269,6 +309,7 @@
   }
   .mini a{ color:var(--ice); font-weight:700; }
   .mini a:hover{ text-decoration:underline; }
+  .mini-links{ display:inline-flex; gap:20px; flex-wrap:wrap; }
 
   /* ---------- responsive ---------- */
   @media (min-width:1600px){
@@ -299,6 +340,8 @@
     .stats{ flex-direction:column; align-items:center; gap:14px; padding:0 20px 30px; }
     .stat{ white-space:normal; text-align:center; }
     .services{ padding:70px 20px 64px; }
+    .analytics{ padding:0 20px 70px; }
+    .chart-card{ padding:24px 18px 18px; }
     .mini{ padding:22px 20px; justify-content:center; text-align:center; }
   }
   @media (max-width:560px){
@@ -311,6 +354,10 @@
     *, *::before, *::after{ transition:none !important; animation:none !important; }
     .appear, .badge-star{ opacity:1 !important; transform:none !important; clip-path:none !important; filter:none !important; }
     .js .reveal{ opacity:1 !important; transform:none !important; }
+    .js .chart .line{ stroke-dashoffset:0 !important; }
+    .js .chart .area{ opacity:.55 !important; }
+    .js .chart .bar{ transform:none !important; }
+    .js .chart .dot{ opacity:1 !important; }
     .hero-media video{ display:none; }
     html{ scroll-behavior:auto; }
   }
@@ -342,7 +389,7 @@
       <nav class="nav" id="site-nav" aria-label="التنقل الرئيسي">
         <a class="appear appear--scale" style="--d:.16s" href="#services">خدماتنا</a>
         <a class="appear appear--soft"  style="--d:.28s" href="#stats">أرقامنا</a>
-        <a class="appear appear--scale" style="--d:.40s" href="#services">إزاي بنشتغل</a>
+        <a class="appear appear--scale" style="--d:.40s" href="#numbers">الأداء</a>
         <a class="appear appear--soft"  style="--d:.52s" href="https://wa.me/201116632275" target="_blank" rel="noopener">تواصل معانا</a>
       </nav>
 
@@ -397,7 +444,7 @@
       </span>
       <span class="stat appear appear--stat" style="--d:1.46s">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M10 21h4M12 17v4"/></svg>
-        <span><b class="count" data-count="3">٣</b> منصات بنشتغل عليها</span>
+        <span><b class="count" data-count="3">٣</b> منصات</span>
       </span>
     </footer>
   </div>
@@ -443,9 +490,66 @@
   </div>
 </section>
 
-<footer class="mini">
+<section class="analytics" id="numbers">
+  <div class="analytics-inner">
+    <div class="chart-card reveal">
+      <div class="chart-head">
+        <div>
+          <span class="eyebrow">لوحة الأداء</span>
+          <h2>النمو بيبان في الأرقام</h2>
+          <p>اتجاه مشاهدات آخر ٢٨ يوم من شغلنا — كل حملة عندها لوحة زي دي وبتتحدث باستمرار.</p>
+        </div>
+        <span class="chart-badge">آخر ٢٨ يوم</span>
+      </div>
+      <div class="chart" id="perfChart" role="img" aria-label="رسم بياني يوضح نمو المشاهدات خلال آخر أربعة أسابيع">
+        <svg viewBox="0 0 640 250" aria-hidden="true">
+          <defs>
+            <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#2f7fc4"/>
+              <stop offset=".55" stop-color="#62B6F2"/>
+              <stop offset="1" stop-color="#9DE7FD"/>
+            </linearGradient>
+            <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#62B6F2" stop-opacity=".38"/>
+              <stop offset="1" stop-color="#62B6F2" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line class="grid" x1="24" y1="52"  x2="616" y2="52"/>
+          <line class="grid" x1="24" y1="104" x2="616" y2="104"/>
+          <line class="grid" x1="24" y1="156" x2="616" y2="156"/>
+          <line class="grid" x1="24" y1="208" x2="616" y2="208"/>
+          <rect class="bar" style="transition-delay:.25s" x="66"  y="158" width="52" height="50" rx="6"/>
+          <rect class="bar" style="transition-delay:.45s" x="226" y="132" width="52" height="76" rx="6"/>
+          <rect class="bar" style="transition-delay:.65s" x="386" y="102" width="52" height="106" rx="6"/>
+          <rect class="bar" style="transition-delay:.85s" x="546" y="66"  width="52" height="142" rx="6"/>
+          <path class="area" d="M40 178 C 130 168, 200 152, 280 138 C 360 124, 430 106, 500 84 C 545 70, 580 60, 604 50 L604 208 L40 208 Z"/>
+          <path class="line" pathLength="100" d="M40 178 C 130 168, 200 152, 280 138 C 360 124, 430 106, 500 84 C 545 70, 580 60, 604 50"/>
+          <circle class="dot" style="transition-delay:.5s"  cx="40"  cy="178" r="5.5"/>
+          <circle class="dot" style="transition-delay:1s"   cx="280" cy="138" r="5.5"/>
+          <circle class="dot" style="transition-delay:1.5s" cx="500" cy="84"  r="5.5"/>
+          <circle class="dot" style="transition-delay:2s"   cx="604" cy="50"  r="6.5"/>
+          <text class="wk" x="92"  y="234" text-anchor="middle">أسبوع ١</text>
+          <text class="wk" x="252" y="234" text-anchor="middle">أسبوع ٢</text>
+          <text class="wk" x="412" y="234" text-anchor="middle">أسبوع ٣</text>
+          <text class="wk" x="572" y="234" text-anchor="middle">أسبوع ٤</text>
+        </svg>
+      </div>
+      <div class="chart-foot">
+        <span><b>+٧٠٬٠٠٠</b> مشاهدة</span>
+        <span><b>٩٥٠</b> ساعة مشاهدة</span>
+        <span><b>٣</b> منصات — فيسبوك وإنستجرام وتيك توك</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="mini" id="contact">
   <span>تارجت ميديا © ٢٠٢٦ — إعلانات ممولة توصل منتجك للناس الصح.</span>
-  <a href="https://wa.me/201116632275" target="_blank" rel="noopener">ابدأ محادثة واتساب</a>
+  <span class="mini-links">
+    <a href="https://wa.me/201116632275" target="_blank" rel="noopener">واتساب</a>
+    <a href="https://www.facebook.com/profile.php?id=61596833532646" target="_blank" rel="noopener">فيسبوك</a>
+    <a href="https://www.instagram.com/target_mediaco/" target="_blank" rel="noopener">إنستجرام</a>
+  </span>
 </footer>
 
 <script>
@@ -513,6 +617,17 @@
       });
     }, { threshold:.15 });
     document.querySelectorAll(".reveal").forEach(function(r){ rio.observe(r); });
+    var chart = document.getElementById("perfChart");
+    if (chart){
+      var cio = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting){ e.target.classList.add("in"); cio.unobserve(e.target); }
+        });
+      }, { threshold:.35 });
+      cio.observe(chart);
+    }
+  } else {
+    document.querySelectorAll(".reveal, .chart").forEach(function(r){ r.classList.add("in"); });
   }
 
   /* Mobile menu */
