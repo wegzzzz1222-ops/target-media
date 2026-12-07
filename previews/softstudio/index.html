@@ -5,172 +5,199 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>SOFT STUDIO — شموع رملية معطرة | معاينة تجريبية</title>
-<meta name="description" content="معاينة تجريبية من Target Media لتجربة موقع SOFT STUDIO: شموع رملية معطرة مصرية — دوس على أي منتج وشوفه بيكبر قدامك.">
+<meta name="description" content="معاينة تجريبية من Target Media لتجربة موقع SOFT STUDIO: شموع رملية معطرة مصرية في مسرح ضوئي هادئ — دوس على أي منتج وشوفه بيكبر قدامك.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.shopify.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Marcellus&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b0806; --bg2:#171008; --panel:#120d08;
-  --ink:#f4ead9; --muted:#b3a48d; --faint:#7d7261;
+  --bg:#0a0705; --void:#060403; --panel:#0e0a06;
+  --ink:#f4ead9; --muted:#a99a80; --faint:#6f6350;
   --gold:#d9a441; --gold2:#f0c569; --flame:#ff9a3c;
   --line:rgba(244,234,217,.13);
   --ease:cubic-bezier(.22,1,.36,1);
-  --r:20px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,sans-serif;line-height:1.8;overflow-x:hidden}
+body{background:var(--void);color:var(--ink);font-family:"Cairo",system-ui,sans-serif;line-height:1.8;overflow-x:hidden}
 body.locked{overflow:hidden}
 ::selection{background:var(--gold);color:#181006}
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font-family:inherit;cursor:pointer}
-.en{font-family:"Marcellus",serif;letter-spacing:.22em}
+.en{font-family:"Marcellus",serif;letter-spacing:.24em}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:4px}
+.noise{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
 
-/* ---------- شريط علوي ---------- */
-.topbar{position:fixed;inset:0 0 auto 0;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:14px clamp(16px,4vw,46px);background:linear-gradient(180deg,rgba(11,8,6,.9),rgba(11,8,6,0));}
-.wordmark{font-family:"Marcellus",serif;font-size:1.25rem;letter-spacing:.38em;color:var(--ink);text-decoration:none;white-space:nowrap}
+/* ---------- شريط علوي هادئ ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:80;display:flex;align-items:center;justify-content:space-between;
+  padding:16px clamp(16px,4vw,46px);background:linear-gradient(180deg,rgba(6,4,3,.85),rgba(6,4,3,0))}
+.wordmark{font-family:"Marcellus",serif;font-size:1rem;letter-spacing:.32em;color:var(--ink);text-decoration:none;white-space:nowrap}
 .wordmark b{color:var(--gold);font-weight:400}
-.adtag{font-size:.72rem;font-weight:700;color:var(--gold2);border:1px solid rgba(217,164,65,.45);border-radius:999px;padding:3px 12px;background:rgba(217,164,65,.08);white-space:nowrap}
-.topbar .store-link{font-size:.82rem;font-weight:700;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;transition:.3s}
-.topbar .store-link:hover{color:var(--gold2);border-color:var(--gold2)}
-@media(max-width:560px){.topbar .store-link{display:none}.wordmark{font-size:1.05rem}}
+.pill-nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:2px;align-items:center;
+  background:rgba(18,12,7,.55);border:1px solid var(--line);border-radius:999px;padding:4px;backdrop-filter:blur(10px)}
+.pill-nav a{text-decoration:none;font-size:.78rem;font-weight:700;color:var(--muted);padding:5px 16px;border-radius:999px;transition:.3s;white-space:nowrap}
+.pill-nav a:hover{color:var(--ink);background:rgba(217,164,65,.14)}
+.bag-link{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  color:var(--muted);background:rgba(18,12,7,.45);transition:.3s;flex:none}
+.bag-link:hover{color:var(--gold2);border-color:rgba(217,164,65,.55)}
+.bag-link svg{width:17px;height:17px}
+@media(max-width:680px){.pill-nav{display:none}.wordmark{font-size:.88rem}}
 
-/* ---------- الهيرو ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate}
-.hero-bg{position:absolute;inset:-6% 0;z-index:-2;background:#0b0806}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 38%;filter:brightness(.82) saturate(1.08)}
-.hero-shade{position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(180deg,rgba(11,8,6,.55) 0%,rgba(11,8,6,.05) 34%,rgba(11,8,6,.28) 62%,rgba(11,8,6,.96) 100%),
-  radial-gradient(60% 45% at 50% 88%,rgba(255,140,40,.14),transparent 70%)}
-.flame-glow{position:absolute;z-index:-1;width:340px;height:340px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,166,66,.34),rgba(255,120,30,.12) 45%,transparent 70%);
-  filter:blur(6px);animation:flicker 3.4s ease-in-out infinite}
-.fg1{top:16%;inset-inline-start:6%}.fg2{top:34%;inset-inline-start:38%;animation-delay:-1.2s;width:260px;height:260px}
-.fg3{top:52%;inset-inline-end:8%;animation-delay:-2.1s;width:300px;height:300px}
-@keyframes flicker{0%,100%{opacity:.75;transform:scale(1)}28%{opacity:1;transform:scale(1.06)}52%{opacity:.65;transform:scale(.97)}74%{opacity:.92;transform:scale(1.03)}}
-.hero-inner{position:relative;padding:120px clamp(18px,5vw,56px) 0;max-width:1280px;margin:0 auto;width:100%}
-.hero-kicker{display:flex;align-items:center;gap:12px;color:var(--gold2);font-weight:800;font-size:.86rem;margin-bottom:10px}
-.hero-kicker::before{content:"";width:42px;height:2px;background:var(--gold)}
-.hero-brand{font-family:"Marcellus",serif;font-size:clamp(2.2rem,9.2vw,7.6rem);line-height:1.04;letter-spacing:.1em;color:var(--ink);
-  white-space:nowrap;text-shadow:0 6px 60px rgba(0,0,0,.65)}
+/* ---------- الهيرو: مسرح القوس ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:118px clamp(16px,4vw,40px) 44px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(85% 55% at 50% 30%,#17100a 0%,var(--bg) 52%,var(--void) 100%)}
+.hero-grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;pointer-events:none;z-index:0}
+.hero-brand{position:relative;z-index:2;font-family:"Marcellus",serif;font-weight:400;
+  font-size:clamp(2rem,10vw,6.2rem);line-height:1.05;letter-spacing:.1em;white-space:nowrap;color:var(--ink);
+  text-shadow:0 10px 70px rgba(0,0,0,.8)}
 .hero-brand .amp{color:var(--gold)}
-.hero-line{font-size:clamp(1.35rem,4.4vw,2.5rem);font-weight:800;line-height:1.7;max-width:20em;margin-top:6px}
+.hero-line{position:relative;z-index:2;margin-top:14px;font-size:clamp(1.12rem,3.4vw,1.65rem);font-weight:700;color:#e9ddc6}
 .hero-line .w{display:inline-block}
-.hero-sub{color:#ddd2bd;font-size:clamp(.98rem,2vw,1.12rem);max-width:34em;margin-top:12px;font-weight:600}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1rem;border-radius:999px;
-  padding:13px 30px;transition:transform .35s var(--ease),box-shadow .35s,background .35s,border-color .35s}
-.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#221503;box-shadow:0 10px 34px rgba(217,164,65,.28)}
-.btn-gold:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(217,164,65,.4)}
-.btn-ghost{border:1px solid rgba(244,234,217,.35);color:var(--ink);background:rgba(11,8,6,.3);backdrop-filter:blur(4px)}
-.btn-ghost:hover{border-color:var(--gold2);color:var(--gold2);transform:translateY(-3px)}
-.scroll-cue{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.82rem;font-weight:700;
-  padding:34px clamp(18px,5vw,56px) 30px;max-width:1280px;margin:0 auto;width:100%}
-.scroll-cue .track{width:1px;height:44px;background:linear-gradient(180deg,var(--gold),transparent);position:relative;overflow:visible}
+.hero-kicker{position:relative;z-index:2;order:-1;color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.06em;margin-bottom:16px;
+  display:flex;align-items:center;gap:12px}
+.hero-kicker::before,.hero-kicker::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));display:block}
+.hero-kicker::after{background:linear-gradient(90deg,var(--gold),transparent)}
+
+/* المسرح */
+.stage{position:relative;z-index:1;margin-top:clamp(30px,6vh,54px);display:flex;flex-direction:column;align-items:center}
+.wall{position:absolute;top:-4%;bottom:-16%;left:50%;transform:translateX(-50%);width:min(680px,120vw);z-index:-1;border-radius:34px;
+  background:radial-gradient(70% 60% at 50% 34%,rgba(122,84,40,.16),rgba(20,13,7,.0) 70%),
+             linear-gradient(180deg,rgba(30,20,11,.55),rgba(10,7,4,0));pointer-events:none}
+.wall::after{content:"";position:absolute;inset:0;border-radius:34px;opacity:.06;mix-blend-mode:overlay}
+.beam{position:absolute;top:-56px;left:50%;transform:translateX(-50%);width:min(430px,86vw);height:300px;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,196,100,.20),rgba(255,170,70,.05) 55%,transparent 78%);
+  clip-path:polygon(41% 0,59% 0,96% 100%,4% 100%);filter:blur(7px)}
+.beam-dot{position:absolute;top:-64px;left:50%;transform:translateX(-50%);width:150px;height:60px;z-index:2;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(255,205,110,.5),transparent 70%);filter:blur(8px)}
+.arch{position:relative;width:min(470px,84vw);aspect-ratio:3/3.85;border-radius:250px 250px 16px 16px;overflow:hidden;
+  border:1px solid rgba(217,164,65,.30);
+  box-shadow:0 50px 100px rgba(0,0,0,.8),inset 0 0 0 1px rgba(0,0,0,.45),inset 0 -70px 90px rgba(0,0,0,.6),inset 0 34px 60px rgba(0,0,0,.4)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:center 32%;filter:saturate(1.06) brightness(.97)}
+.arch::before{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(255,198,105,.16),transparent 32%,transparent 64%,rgba(0,0,0,.38)),
+             radial-gradient(115% 55% at 50% 0%,rgba(255,186,90,.14),transparent 60%)}
+.arch::after{content:"";position:absolute;inset:0;z-index:1;opacity:.07;mix-blend-mode:overlay}
+.arch-glow{position:absolute;left:50%;bottom:-8%;transform:translateX(-50%);width:78%;height:44%;z-index:0;pointer-events:none;
+  background:radial-gradient(50% 60% at 50% 55%,rgba(255,150,50,.30),transparent 70%);filter:blur(10px);animation:flicker 3.6s ease-in-out infinite}
+@keyframes flicker{0%,100%{opacity:.7}30%{opacity:1}55%{opacity:.62}78%{opacity:.9}}
+.floor-line{width:min(470px,84vw);height:1px;margin-top:12px;
+  background:linear-gradient(90deg,transparent,rgba(240,197,105,.55),transparent)}
+.reflect{width:min(470px,84vw);height:92px;overflow:hidden;border-radius:0 0 16px 16px;opacity:.30;filter:blur(2px) saturate(.92);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 92%);mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 92%)}
+.reflect img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transform:scaleY(-1)}
+.hero-cta{position:relative;z-index:2;margin-top:clamp(26px,5vh,42px);display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:.98rem;border-radius:999px;
+  padding:12px 30px;transition:transform .35s var(--ease),box-shadow .35s,background .35s,border-color .35s,color .35s}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#221503;box-shadow:0 10px 34px rgba(217,164,65,.26)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(217,164,65,.38)}
+.btn-quiet{border:1px solid rgba(244,234,217,.32);color:var(--ink);background:rgba(10,7,5,.25);backdrop-filter:blur(4px)}
+.btn-quiet:hover{border-color:var(--gold2);color:var(--gold2);transform:translateY(-3px)}
+.text-link{color:var(--muted);font-weight:700;font-size:.92rem;text-decoration:none;border-bottom:1px solid rgba(169,154,128,.4);padding-bottom:2px;transition:.3s}
+.text-link:hover{color:var(--gold2);border-color:var(--gold2)}
+.preview-tag{position:relative;z-index:2;margin-top:30px;color:var(--faint);font-size:.72rem;font-weight:700}
+.scroll-cue{position:relative;z-index:2;margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--faint);font-size:.72rem;font-weight:700}
+.scroll-cue .track{width:1px;height:38px;background:linear-gradient(180deg,var(--gold),transparent);position:relative}
 .scroll-cue .track::after{content:"";position:absolute;top:0;left:-2.5px;width:6px;height:6px;border-radius:50%;background:var(--gold2);animation:drop 2.2s var(--ease) infinite}
-@keyframes drop{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(40px);opacity:0}}
+@keyframes drop{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(34px);opacity:0}}
 
-/* ---------- شريط القصة ---------- */
-.story{position:relative;padding:clamp(56px,9vh,96px) clamp(18px,5vw,56px);text-align:center;overflow:hidden;
-  background:radial-gradient(70% 120% at 50% 0%,var(--bg2),var(--bg) 75%)}
-.story .en{color:var(--gold);font-size:.8rem;display:block;margin-bottom:14px}
-.story p{font-size:clamp(1.3rem,3.6vw,2.1rem);font-weight:800;line-height:1.9;max-width:22em;margin:0 auto}
+/* ---------- القصة (هادئة) ---------- */
+.story{position:relative;padding:clamp(70px,11vh,120px) clamp(18px,5vw,56px);text-align:center;
+  background:radial-gradient(60% 90% at 50% 0%,#120c07,var(--void) 78%)}
+.story .en{color:var(--gold);font-size:.76rem;display:block;margin-bottom:16px}
+.story p{font-size:clamp(1.25rem,3.4vw,2rem);font-weight:800;line-height:1.95;max-width:21em;margin:0 auto}
 .story p em{font-style:normal;color:var(--gold2)}
-.story small{display:block;margin-top:16px;color:var(--muted);font-size:.95rem;font-weight:600}
+.story small{display:block;margin-top:18px;color:var(--faint);font-size:.88rem;font-weight:600}
+.hero-grain,.wall::after,.arch::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
 
-/* ---------- المجموعة ---------- */
-.collection{position:relative;padding:clamp(30px,5vh,60px) clamp(18px,5vw,56px) clamp(70px,10vh,110px);max-width:1280px;margin:0 auto}
-.col-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:clamp(30px,5vh,54px)}
-.col-head h2{font-size:clamp(1.9rem,5vw,3.2rem);font-weight:900;line-height:1.5}
-.col-head h2 .en{display:block;font-size:.85rem;color:var(--gold);font-weight:400;margin-bottom:4px}
-.col-head p{color:var(--muted);font-weight:600;max-width:26em}
+/* ---------- المجموعة: مسارح هادئة ---------- */
+.collection{position:relative;padding:clamp(20px,4vh,40px) clamp(18px,5vw,56px) clamp(80px,11vh,120px);max-width:1120px;margin:0 auto}
+.col-head{text-align:center;margin-bottom:clamp(44px,7vh,72px)}
+.col-head .en{color:var(--gold);font-size:.76rem;display:block;margin-bottom:10px}
+.col-head h2{font-size:clamp(1.8rem,4.6vw,2.9rem);font-weight:900;line-height:1.5}
+.col-head p{color:var(--muted);font-weight:600;margin-top:8px}
 .col-head p b{color:var(--gold2)}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(18px,3vw,34px)}
-.card{position:relative;background:linear-gradient(180deg,#181008,#100b06);border:1px solid var(--line);border-radius:var(--r);
-  overflow:hidden;cursor:pointer;text-align:start;padding:0;width:100%;color:var(--ink);
-  transition:border-color .4s,box-shadow .4s,transform .4s var(--ease)}
-.card:hover{border-color:rgba(217,164,65,.55);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(217,164,65,.12);transform:translateY(-5px)}
-.card:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-.card .num{position:absolute;top:10px;inset-inline-start:16px;z-index:3;font-family:"Marcellus",serif;font-size:clamp(2.2rem,4vw,3.4rem);
-  color:transparent;-webkit-text-stroke:1px rgba(244,234,217,.35);line-height:1;pointer-events:none}
-.card-media{position:relative;overflow:hidden;aspect-ratio:4/3.4;background:#1c130a}
-.card-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
-.card:hover .card-media img{transform:scale(1.06)}
-.card-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,8,6,.12),transparent 30%,transparent 62%,rgba(11,8,6,.38));pointer-events:none}
-.card .zoom-hint{position:absolute;bottom:12px;inset-inline-end:12px;z-index:3;display:inline-flex;align-items:center;gap:7px;
-  font-size:.75rem;font-weight:800;color:var(--ink);background:rgba(11,8,6,.62);border:1px solid rgba(244,234,217,.25);
-  padding:5px 12px;border-radius:999px;backdrop-filter:blur(5px);opacity:0;transform:translateY(6px);transition:.4s var(--ease)}
-.card:hover .zoom-hint,.card:focus-visible .zoom-hint{opacity:1;transform:none}
-.card-info{padding:18px 20px 22px;display:flex;flex-direction:column;gap:2px}
-.card-cat{font-size:.74rem;font-weight:800;color:var(--gold);letter-spacing:.02em}
-.card-name{font-size:clamp(1.15rem,2.4vw,1.45rem);font-weight:900;line-height:1.6}
-.card-en{font-family:"Marcellus",serif;font-size:.8rem;letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
-.card-price{display:flex;align-items:baseline;gap:12px;margin-top:10px}
-.card-price .new{font-size:1.5rem;font-weight:900;color:var(--gold2)}
-.card-price .new small{font-size:.62em;color:var(--muted);font-weight:700}
-.card-price .old{color:var(--faint);font-weight:700;text-decoration:line-through;text-decoration-color:#e5484d;text-decoration-thickness:2px}
-.card-price .from{font-size:.78rem;color:var(--muted);font-weight:700}
-/* تخطيط افتتاحي غير متماثل */
-.c1{grid-column:1/8}.c2{grid-column:8/13;margin-top:clamp(30px,7vh,84px)}
-.c3{grid-column:1/6}.c4{grid-column:6/13;margin-top:clamp(20px,5vh,60px)}
-.c5{grid-column:1/8}.c6{grid-column:8/13;margin-top:clamp(30px,7vh,84px)}
-.c2 .card-media,.c3 .card-media,.c6 .card-media{aspect-ratio:4/4.1}
-@media(max-width:820px){
-  .grid{grid-template-columns:1fr}
-  .c1,.c2,.c3,.c4,.c5,.c6{grid-column:1/-1;margin-top:0}
-  .card-media,.c2 .card-media,.c3 .card-media,.c6 .card-media{aspect-ratio:4/3.2}
-}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,7vh,84px) clamp(26px,4vw,64px)}
+.card{position:relative;background:transparent;border:none;cursor:pointer;text-align:center;padding:0;width:100%;color:var(--ink);
+  transition:transform .5s var(--ease)}
+.card:hover{transform:translateY(-5px)}
+.card:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+.card-media{position:relative;overflow:hidden;aspect-ratio:4/4.55;border-radius:230px 230px 14px 14px;
+  border:1px solid rgba(244,234,217,.15);background:#17100a;
+  box-shadow:0 34px 70px rgba(0,0,0,.65),inset 0 -46px 60px rgba(0,0,0,.45);
+  transition:border-color .45s,box-shadow .45s}
+.card:hover .card-media{border-color:rgba(217,164,65,.5);box-shadow:0 44px 90px rgba(0,0,0,.75),0 0 60px rgba(255,150,50,.08),inset 0 -46px 60px rgba(0,0,0,.45)}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card:hover .card-media img{transform:scale(1.05)}
+.card-media::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,198,105,.13),transparent 30%,transparent 66%,rgba(0,0,0,.34)),
+             radial-gradient(110% 46% at 50% 0%,rgba(255,186,90,.12),transparent 60%)}
+.card .zoom-hint{position:absolute;top:16px;left:50%;transform:translate(-50%,6px);z-index:3;display:inline-flex;align-items:center;gap:7px;
+  font-size:.72rem;font-weight:800;color:var(--ink);background:rgba(6,4,3,.6);border:1px solid rgba(244,234,217,.22);
+  padding:5px 13px;border-radius:999px;backdrop-filter:blur(5px);opacity:0;transition:.4s var(--ease);white-space:nowrap}
+.card:hover .zoom-hint,.card:focus-visible .zoom-hint{opacity:1;transform:translate(-50%,0)}
+.card-info{display:flex;flex-direction:column;align-items:center;gap:1px;padding:20px 10px 0}
+.card-cat{font-size:.72rem;font-weight:800;color:var(--gold)}
+.card-name{font-size:clamp(1.12rem,2.3vw,1.4rem);font-weight:900;line-height:1.6}
+.card-en{font-family:"Marcellus",serif;font-size:.74rem;letter-spacing:.2em;color:var(--faint);text-transform:uppercase}
+.card-price{display:flex;align-items:baseline;justify-content:center;gap:11px;margin-top:9px}
+.card-price .new{font-size:1.42rem;font-weight:900;color:var(--gold2)}
+.card-price .new small{font-size:.6em;color:var(--muted);font-weight:700}
+.card-price .old{color:var(--faint);font-weight:700}
+.card-price .old s{text-decoration-color:#e5484d;text-decoration-thickness:2px}
+.card-price .from{font-size:.76rem;color:var(--muted);font-weight:700}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:52px}.card-media{aspect-ratio:4/4.1}}
 
 /* ---------- عرض التفاصيل (الزوم) ---------- */
 .detail{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
-  background:rgba(7,5,3,.9);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+  background:rgba(4,3,2,.92);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
 .detail.open{opacity:1;visibility:visible}
-.detail-stage{position:relative;width:min(1180px,94vw);max-height:92svh;overflow:auto;border-radius:24px;
-  background:radial-gradient(90% 130% at 50% 0%,#1d1309,#0d0906 70%);border:1px solid rgba(217,164,65,.3);
-  display:grid;grid-template-columns:1.05fr .95fr;box-shadow:0 40px 120px rgba(0,0,0,.7)}
-.stage-media{position:relative;min-height:320px;background:#1c130a}
-.stage-media .card-media{position:absolute;inset:0;aspect-ratio:auto;height:100%}
-.stage-media .card-media img{height:100%}
-.stage-media .card-media::after{background:linear-gradient(180deg,transparent 55%,rgba(11,8,6,.35))}
-.stage-glow{position:absolute;inset:auto 0 -30% 0;height:60%;pointer-events:none;
-  background:radial-gradient(55% 80% at 50% 60%,rgba(255,150,50,.22),transparent 70%)}
-.detail-info{padding:clamp(24px,4vw,46px);display:flex;flex-direction:column;justify-content:center;gap:6px}
-.detail-info .card-cat{font-size:.8rem}
-.detail-info h3{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;line-height:1.55}
-.detail-info .d-en{font-family:"Marcellus",serif;letter-spacing:.2em;color:var(--faint);font-size:.85rem;text-transform:uppercase}
-.detail-desc{color:#e2d7c2;font-size:clamp(1rem,2vw,1.13rem);font-weight:600;margin-top:12px;max-width:32em}
+.detail-stage{position:relative;width:min(1120px,94vw);max-height:92svh;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(217,164,65,.4) transparent;border-radius:22px;
+  background:radial-gradient(85% 120% at 50% 0%,#181008,#080503 72%);border:1px solid rgba(217,164,65,.28);
+  display:grid;grid-template-columns:1.02fr .98fr;box-shadow:0 40px 120px rgba(0,0,0,.75)}
+.detail-stage::-webkit-scrollbar{width:5px}
+.detail-stage::-webkit-scrollbar-thumb{background:rgba(217,164,65,.35);border-radius:99px}
+.detail-stage::-webkit-scrollbar-track{background:transparent}
+.stage-media{position:relative;min-height:340px}
+.stage-media .card-media{position:absolute;inset:6% 8%;aspect-ratio:auto;height:auto;
+  box-shadow:0 40px 90px rgba(0,0,0,.7),inset 0 -46px 60px rgba(0,0,0,.45)}
+.stage-glow{position:absolute;inset:auto 0 -24% 0;height:56%;pointer-events:none;
+  background:radial-gradient(55% 80% at 50% 60%,rgba(255,150,50,.20),transparent 70%)}
+.detail-info{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.detail-info .card-cat{font-size:.78rem}
+.detail-info h3{font-size:clamp(1.65rem,3.8vw,2.5rem);font-weight:900;line-height:1.55}
+.detail-info .d-en{font-family:"Marcellus",serif;letter-spacing:.2em;color:var(--faint);font-size:.82rem;text-transform:uppercase}
+.detail-desc{color:#e2d7c2;font-size:clamp(1rem,2vw,1.12rem);font-weight:600;margin-top:12px;max-width:32em}
 .detail-price{display:flex;align-items:baseline;gap:14px;margin-top:18px;flex-wrap:wrap}
-.detail-price .new{font-size:clamp(2.2rem,5vw,3.2rem);font-weight:900;color:var(--gold);line-height:1}
+.detail-price .new{font-size:clamp(2.1rem,4.6vw,3.1rem);font-weight:900;color:var(--gold);line-height:1}
 .detail-price .new small{font-size:.36em;color:var(--gold2);font-weight:800}
-.detail-price .old{font-size:1.3rem;color:var(--faint);font-weight:700}
-.detail-price .old #dOld{text-decoration:line-through;text-decoration-color:#e5484d;text-decoration-thickness:2px}
-.detail-price .old small{font-size:.72em}
-.save-badge{font-size:.78rem;font-weight:800;color:#ffd9a0;background:rgba(217,164,65,.14);border:1px solid rgba(217,164,65,.4);border-radius:999px;padding:3px 12px}
+.detail-price .old{font-size:1.25rem;color:var(--faint);font-weight:700}
+.detail-price .old s{text-decoration-color:#e5484d;text-decoration-thickness:2px}
+.detail-price .old small{font-size:.72em;text-decoration:none}
+.save-badge{font-size:.76rem;font-weight:800;color:#ffd9a0;background:rgba(217,164,65,.13);border:1px solid rgba(217,164,65,.38);border-radius:999px;padding:3px 12px}
 .detail-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.detail-note{margin-top:16px;color:var(--faint);font-size:.82rem;font-weight:600}
-.detail-close{position:absolute;top:14px;inset-inline-end:14px;z-index:5;width:46px;height:46px;border-radius:50%;
-  border:1px solid rgba(244,234,217,.3);background:rgba(11,8,6,.65);color:var(--ink);font-size:1.25rem;line-height:1;
+.detail-note{margin-top:16px;color:var(--faint);font-size:.8rem;font-weight:600}
+.detail-close{position:absolute;top:14px;inset-inline-end:14px;z-index:5;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(244,234,217,.28);background:rgba(6,4,3,.6);color:var(--ink);font-size:1.15rem;line-height:1;
   display:flex;align-items:center;justify-content:center;transition:.3s;backdrop-filter:blur(4px)}
 .detail-close:hover{border-color:var(--gold2);color:var(--gold2);transform:rotate(90deg)}
 @media(max-width:820px){
   .detail-stage{grid-template-columns:1fr;max-height:94svh}
-  .stage-media{min-height:0;height:46svh}
+  .stage-media{min-height:0;height:44svh}
+  .stage-media .card-media{inset:5% 7%}
   .detail-info{padding:20px 20px 30px}
 }
 
 /* ---------- فوتر ---------- */
-footer{border-top:1px solid var(--line);background:linear-gradient(180deg,var(--bg),#070503);
-  padding:clamp(46px,7vh,72px) clamp(18px,5vw,56px) 34px;text-align:center}
-footer .f-brand{font-family:"Marcellus",serif;font-size:clamp(1.7rem,5vw,2.6rem);letter-spacing:.3em}
+footer{border-top:1px solid var(--line);background:linear-gradient(180deg,var(--void),#040302);
+  padding:clamp(48px,7vh,72px) clamp(18px,5vw,56px) 34px;text-align:center}
+footer .f-brand{font-family:"Marcellus",serif;font-size:clamp(1.6rem,5vw,2.4rem);letter-spacing:.3em}
 footer .f-brand b{color:var(--gold);font-weight:400}
-footer p{color:var(--muted);font-weight:600;margin:10px auto 22px;max-width:34em}
-.disclaimer{margin-top:34px;padding-top:18px;border-top:1px dashed rgba(244,234,217,.14);
-  color:var(--faint);font-size:.78rem;font-weight:600;line-height:1.9}
+footer p{color:var(--muted);font-weight:600;margin:12px auto 24px;max-width:32em}
+.disclaimer{margin:34px auto 0;padding-top:18px;border-top:1px dashed rgba(244,234,217,.13);max-width:720px;
+  color:var(--faint);font-size:.76rem;font-weight:600;line-height:1.9}
 .disclaimer b{color:var(--muted)}
 
 @media (prefers-reduced-motion: reduce){
@@ -183,37 +210,50 @@ footer p{color:var(--muted);font-weight:600;margin:10px auto 22px;max-width:34em
 
 <header class="topbar">
   <a class="wordmark" href="#top">SOFT<b>·</b>STUDIO</a>
-  <span class="adtag">معاينة تجريبية — Target Media</span>
-  <a class="store-link" href="https://softstudio26.myshopify.com" target="_blank" rel="noopener">المتجر الرسمي ←</a>
+  <nav class="pill-nav" aria-label="تنقل رئيسي">
+    <a href="#collection">المجموعة</a>
+    <a href="#story">قصتنا</a>
+    <a href="https://softstudio26.myshopify.com" target="_blank" rel="noopener">المتجر</a>
+  </nav>
+  <a class="bag-link" href="https://softstudio26.myshopify.com" target="_blank" rel="noopener" aria-label="المتجر الرسمي">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8L5 3H2"/><path d="M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM18 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+  </a>
 </header>
 
-<!-- الهيرو -->
+<!-- الهيرو: المسرح -->
 <section class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true">
-    <img src="https://cdn.shopify.com/s/files/1/0986/4449/2561/files/IMG_1751_JPG.jpg?v=1793107780&width=1600"
-         srcset="https://cdn.shopify.com/s/files/1/0986/4449/2561/files/IMG_1751_JPG.jpg?v=1793107780&width=900 900w,
-                 https://cdn.shopify.com/s/files/1/0986/4449/2561/files/IMG_1751_JPG.jpg?v=1793107780&width=1600 1600w"
-         sizes="100vw" alt="شموع SOFT STUDIO الرملية مضيئة على رخام داكن" fetchpriority="high">
-  </div>
-  <div class="hero-shade" aria-hidden="true"></div>
-  <div class="flame-glow fg1" aria-hidden="true"></div>
-  <div class="flame-glow fg2" aria-hidden="true"></div>
-  <div class="flame-glow fg3" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <p class="hero-kicker">شموع رملية معطّرة · صناعة مصرية</p>
-    <h1 class="hero-brand">SOFT<span class="amp">·</span>STUDIO</h1>
-    <p class="hero-line" id="heroLine">كل يوم عادي… يستاهل يبقى مميز</p>
-    <p class="hero-sub">شمعة رملية بتصبّها بنفسك في أي وعاء عندك، وريحة تعيش معاك. اختار عطرك، ولّع الفتيل، وخلّي اللحظة الصغيرة تبقى أحلى لحظة في يومك.</p>
-    <div class="hero-cta">
-      <a class="btn btn-gold" href="#collection">اكتشف المجموعة</a>
-      <a class="btn btn-ghost" href="https://softstudio26.myshopify.com" target="_blank" rel="noopener">زوّر المتجر الرسمي</a>
+  <div class="hero-grain" aria-hidden="true"></div>
+  <p class="hero-kicker">شموع رملية معطّرة · صناعة مصرية</p>
+  <h1 class="hero-brand">SOFT<span class="amp">·</span>STUDIO</h1>
+  <p class="hero-line" id="heroLine">كل يوم عادي… يستاهل يبقى مميز</p>
+
+  <div class="stage" id="stage">
+    <div class="wall" aria-hidden="true"></div>
+    <div class="beam" aria-hidden="true"></div>
+    <div class="beam-dot" aria-hidden="true"></div>
+    <figure class="arch">
+      <img src="https://cdn.shopify.com/s/files/1/0986/4449/2561/files/IMG_1751_JPG.jpg?v=1793107780&width=1000"
+           srcset="https://cdn.shopify.com/s/files/1/0986/4449/2561/files/IMG_1751_JPG.jpg?v=1793107780&width=700 700w,
+                   https://cdn.shopify.com/s/files/1/0986/4449/2561/files/IMG_1751_JPG.jpg?v=1793107780&width=1000 1000w"
+           sizes="(max-width:680px) 84vw, 470px" alt="شموع SOFT STUDIO الرملية مضيئة على رخام داكن" fetchpriority="high">
+      <div class="arch-glow" aria-hidden="true"></div>
+    </figure>
+    <div class="floor-line" aria-hidden="true"></div>
+    <div class="reflect" aria-hidden="true">
+      <img src="https://cdn.shopify.com/s/files/1/0986/4449/2561/files/IMG_1751_JPG.jpg?v=1793107780&width=700" alt="" loading="lazy">
     </div>
   </div>
-  <div class="scroll-cue" aria-hidden="true"><span class="track"></span> انزل تحت وشوف المجموعة</div>
+
+  <div class="hero-cta">
+    <a class="btn btn-quiet" href="#collection">اكتشف المجموعة</a>
+    <a class="text-link" href="https://softstudio26.myshopify.com" target="_blank" rel="noopener">المتجر الرسمي</a>
+  </div>
+  <p class="preview-tag">معاينة تصميم تجريبية — Target Media</p>
+  <div class="scroll-cue" aria-hidden="true"><span class="track"></span>مرّر لتحت</div>
 </section>
 
 <!-- القصة -->
-<section class="story">
+<section class="story" id="story">
   <span class="en rv">OUR STORY</span>
   <p class="rv">إحنا بنستنى المناسبات الكبيرة عشان نحس إن اليوم حلو… بس الحقيقة إن <em>اللحظات الصغيرة</em> اللي في النص هي اللي بتفرق.</p>
   <small class="rv">SOFT STUDIO — everyday life deserves to feel special</small>
@@ -222,8 +262,9 @@ footer p{color:var(--muted);font-weight:600;margin:10px auto 22px;max-width:34em
 <!-- المجموعة -->
 <main class="collection" id="collection">
   <div class="col-head">
-    <h2 class="rv"><span class="en">THE COLLECTION</span>المجموعة</h2>
-    <p class="rv">ست قطع مختارة من المتجر. <b>دوس على أي منتج</b> وهيكبر قدامك بكل تفاصيله.</p>
+    <span class="en rv">THE COLLECTION</span>
+    <h2 class="rv">المجموعة</h2>
+    <p class="rv">ست قطع من المتجر. <b>دوس على أي منتج</b> وهيكبر قدامك بكل تفاصيله.</p>
   </div>
   <div class="grid" id="grid"><!-- تُبنى بالجافاسكربت --></div>
 </main>
@@ -240,12 +281,12 @@ footer p{color:var(--muted);font-weight:600;margin:10px auto 22px;max-width:34em
       <p class="detail-desc" id="dDesc"></p>
       <div class="detail-price">
         <span class="new"><span id="dPrice"></span> <small>جنيه</small></span>
-        <span class="old"><span id="dOld"></span> <small>جنيه</small></span>
+        <span class="old"><s id="dOld"></s> <small>جنيه</small></span>
         <span class="save-badge" id="dSave"></span>
       </div>
       <div class="detail-actions">
         <a class="btn btn-gold" id="dBuy" href="#" target="_blank" rel="noopener">اشتري من المتجر الرسمي</a>
-        <button class="btn btn-ghost" id="detailBack" type="button">ارجع للمجموعة</button>
+        <button class="btn btn-quiet" id="detailBack" type="button">ارجع للمجموعة</button>
       </div>
       <p class="detail-note">الشراء بيتم من متجر SOFT STUDIO الرسمي — الأسعار محدّثة من المتجر.</p>
     </div>
@@ -254,7 +295,7 @@ footer p{color:var(--muted);font-weight:600;margin:10px auto 22px;max-width:34em
 
 <footer>
   <div class="f-brand">SOFT<b>·</b>STUDIO</div>
-  <p>شمعة رملية، ريحة حلوة، ولحظة صغيرة تستاهل. اطلب من المتجر الرسمي وخلي يومك العادي يبقى مميز.</p>
+  <p>شمعة رملية، ريحة حلوة، ولحظة صغيرة تستاهل. اطلب من المتجر الرسمي وخلّي يومك العادي يبقى مميز.</p>
   <a class="btn btn-gold" href="https://softstudio26.myshopify.com" target="_blank" rel="noopener">اطلب دلوقتي من المتجر</a>
   <p class="disclaimer">هذه <b>معاينة تصميم تجريبية غير رسمية</b> أعدّتها <b>Target Media</b> لأغراض العرض فقط، وليست الموقع الرسمي للعلامة. المنتجات والصور والأسعار من متجر SOFT STUDIO الرسمي على Shopify، والشراء يتم من هناك.</p>
 </footer>
@@ -272,27 +313,27 @@ footer p{color:var(--muted);font-weight:600;margin:10px auto 22px;max-width:34em
   var STORE = "https://softstudio26.myshopify.com/products/";
 
   var PRODUCTS = [
-    {n:1, cls:"c1", cat:"شموع رملية معطّرة", ar:"شمعة القرع والتوابل الرملية", en:"Pumpkin Spice Sand Candle",
+    {cat:"شموع رملية معطّرة", ar:"شمعة القرع والتوابل الرملية", en:"Pumpkin Spice Sand Candle",
      price:520, old:600, from:true, handle:"pumpkin-spice-sand-candle",
      img:CDN+"WhatsApp_Image_2026-11-02_at_4.05.14_PM.jpg?v=1793628703",
      desc:"دفا القرع والقرفة والتوابل… ريحة خريف دافية تلفّ المكان وتخليك حاسس إنك في أكتر ركن مريح في بيتك."},
-    {n:2, cls:"c2", cat:"شموع رملية معطّرة", ar:"شمعة كيكة الفراولة الرملية", en:"Strawberry Dream Cake Sand Candle",
+    {cat:"شموع رملية معطّرة", ar:"شمعة كيكة الفراولة الرملية", en:"Strawberry Dream Cake Sand Candle",
      price:540, old:600, from:true, handle:"strawberry-dream-cake-sand-candle",
      img:CDN+"IMG_1481_JPG.jpg?v=1793627041",
      desc:"فراولة وكريمة وحلاوة كيك… ريحة دلع وحلاوة، زي حتة تورتة لسه طالعة من الفرن وملّت البيت كله."},
-    {n:3, cls:"c3", cat:"شموع رملية معطّرة", ar:"شمعة العود الناعم الرملية", en:"Soft Oud Sand Candle",
+    {cat:"شموع رملية معطّرة", ar:"شمعة العود الناعم الرملية", en:"Soft Oud Sand Candle",
      price:550, old:620, from:true, handle:"soft-oud-sand-candle",
      img:CDN+"file_000000007e9882109d671284018bcdc6.png?v=1793628017",
      desc:"عود ناعم وهادي… فخامة من غير تقل، ريحة راقية تليق بالمجالس والضيوف والهدايا اللي عايزة تبان."},
-    {n:4, cls:"c4", cat:"أوعية وإكسسوارات", ar:"فازة مكعبة", en:"Cube Vase",
+    {cat:"أوعية وإكسسوارات", ar:"فازة مكعبة", en:"Cube Vase",
      price:230, old:290, from:false, handle:"cube-vase",
      img:CDN+"WhatsApp_Image_2026-10-22_at_10.13.25_PM_1.jpg?v=1793302921",
      desc:"فازة مكعبة بخطوط نضيفة وشكل عصري… صبّ فيها شمعتك الرملية وهتدي أي ركن عندك شكل تاني خالص."},
-    {n:5, cls:"c5", cat:"أوعية وإكسسوارات", ar:"علبة خشب بيضاوية", en:"Oval Wooden Container",
+    {cat:"أوعية وإكسسوارات", ar:"علبة خشب بيضاوية", en:"Oval Wooden Container",
      price:420, old:500, from:false, handle:"oval-wooden-container",
      img:CDN+"IMG_1337_JPG.jpg?v=1793298859",
      desc:"خشب طبيعي بشكل بيضاوي دافي… قطعة تعيش معاك سنين، وتليق على أي ديكور من الكلاسيك للمودرن."},
-    {n:6, cls:"c6", cat:"أوعية وإكسسوارات", ar:"بولة خشب", en:"Wooden Bowl",
+    {cat:"أوعية وإكسسوارات", ar:"بولة خشب", en:"Wooden Bowl",
      price:320, old:400, from:false, handle:"wooden-bowl",
      img:CDN+"IMG_1325_JPG.jpg?v=1793300166",
      desc:"بولة خشب مصنوعة بحرفنة ولمسة طبيعية… الأساس الأجمل لشمعتك الرملية، ونجمة أي لمّة حلوة."}
@@ -304,25 +345,23 @@ footer p{color:var(--muted);font-weight:600;margin:10px auto 22px;max-width:34em
   var grid = document.getElementById("grid");
   PRODUCTS.forEach(function(p){
     var card = document.createElement("article");
-    card.className = "card " + p.cls;
-    card.dataset.handle = p.handle;
+    card.className = "card";
     card.setAttribute("role", "button");
     card.setAttribute("tabindex", "0");
     card.setAttribute("aria-label", p.ar + " — اعرض التفاصيل");
     card.innerHTML =
-      '<span class="num" aria-hidden="true">0' + p.n + '</span>' +
       '<figure class="card-media"><img loading="lazy" alt="' + p.ar + '"' +
-        ' src="' + imgURL(p.img, 900) + '"' +
-        ' srcset="' + imgURL(p.img, 600) + ' 600w, ' + imgURL(p.img, 900) + ' 900w, ' + imgURL(p.img, 1300) + ' 1300w"' +
-        ' sizes="(max-width:820px) 92vw, 55vw"></figure>' +
-      '<span class="zoom-hint" aria-hidden="true">🔍 دوس للتفاصيل</span>' +
+        ' src="' + imgURL(p.img, 800) + '"' +
+        ' srcset="' + imgURL(p.img, 500) + ' 500w, ' + imgURL(p.img, 800) + ' 800w, ' + imgURL(p.img, 1200) + ' 1200w"' +
+        ' sizes="(max-width:680px) 92vw, 44vw"></figure>' +
+      '<span class="zoom-hint" aria-hidden="true">دوس للتفاصيل</span>' +
       '<span class="card-info">' +
         '<span class="card-cat">' + p.cat + '</span>' +
         '<span class="card-name">' + p.ar + '</span>' +
         '<span class="card-en">' + p.en + '</span>' +
         '<span class="card-price">' + (p.from ? '<span class="from">ابتداءً من</span>' : '') +
           '<span class="new">' + p.price + ' <small>جنيه</small></span>' +
-          '<span class="old">' + p.old + '</span></span>' +
+          '<span class="old"><s>' + p.old + '</s></span></span>' +
       '</span>';
     card.addEventListener("click", function(){ openDetail(p, card); });
     card.addEventListener("keydown", function(e){
@@ -336,7 +375,7 @@ footer p{color:var(--muted);font-weight:600;margin:10px auto 22px;max-width:34em
   var stageMedia = document.getElementById("stageMedia");
   var detailInfo = document.getElementById("detailInfo");
   var closeBtn = document.getElementById("detailClose");
-  var active = null; // {card, media, spacer, product}
+  var active = null;
 
   function fillDetail(p){
     document.getElementById("dCat").textContent = p.cat;
@@ -365,9 +404,9 @@ footer p{color:var(--muted);font-weight:600;margin:10px auto 22px;max-width:34em
     active = {card: card, media: media, spacer: spacer};
     requestAnimationFrame(function(){ detail.classList.add("open"); });
     if (state){
-      Flip.from(state, {duration: .85, ease: "power4.inOut", absolute: true, scale: true, nested: true,
+      Flip.from(state, {duration: .9, ease: "power4.inOut", absolute: true, scale: true, nested: true,
         onComplete: function(){ ScrollTrigger.refresh(); }});
-      gsap.fromTo(detailInfo, {y: 34, opacity: 0}, {y: 0, opacity: 1, duration: .7, delay: .3, ease: "power3.out"});
+      gsap.fromTo(detailInfo, {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: .7, delay: .35, ease: "power3.out"});
     }
     closeBtn.focus({preventScroll: true});
   }
@@ -389,7 +428,7 @@ footer p{color:var(--muted);font-weight:600;margin:10px auto 22px;max-width:34em
     var state = Flip.getState(a.media);
     a.spacer.replaceWith(a.media);
     detail.classList.remove("open");
-    Flip.from(state, {duration: .7, ease: "power4.inOut", absolute: true, scale: true, nested: true, onComplete: done});
+    Flip.from(state, {duration: .75, ease: "power4.inOut", absolute: true, scale: true, nested: true, onComplete: done});
   }
 
   closeBtn.addEventListener("click", closeDetail);
@@ -397,23 +436,25 @@ footer p{color:var(--muted);font-weight:600;margin:10px auto 22px;max-width:34em
   detail.addEventListener("click", function(e){ if (e.target === detail) closeDetail(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeDetail(); });
 
-  /* ---------- موشن التمرير ---------- */
+  /* ---------- موشن هادئ ---------- */
   if (hasGsap && !reduced){
-    // كلمات سطر الهيرو تطلع واحدة ورا التانية (بالكلمات مش بالحروف)
     var line = document.getElementById("heroLine");
     line.innerHTML = line.textContent.trim().split(/\s+/).map(function(w){ return '<span class="w">' + w + '</span>'; }).join(" ");
-    gsap.from(".hero-brand", {y: 60, opacity: 0, duration: 1.2, ease: "power3.out", delay: .15});
-    gsap.from("#heroLine .w", {y: 44, opacity: 0, duration: .9, ease: "power3.out", stagger: .09, delay: .5});
-    gsap.from(".hero-sub, .hero-cta", {y: 30, opacity: 0, duration: .9, ease: "power3.out", stagger: .12, delay: 1});
-    gsap.to(".hero-bg", {yPercent: 10, ease: "none",
+    var tl = gsap.timeline({defaults: {ease: "power3.out"}});
+    tl.from(".hero-kicker", {y: 18, opacity: 0, duration: .8})
+      .from(".hero-brand", {y: 44, opacity: 0, duration: 1.15}, "-=.45")
+      .from("#heroLine .w", {y: 30, opacity: 0, duration: .8, stagger: .08}, "-=.6")
+      .from("#stage", {y: 56, opacity: 0, scale: .975, duration: 1.3, ease: "power2.out"}, "-=.5")
+      .from(".hero-cta, .preview-tag, .scroll-cue", {y: 22, opacity: 0, duration: .8, stagger: .1}, "-=.8");
+    gsap.to(".arch", {y: -14, ease: "none",
       scrollTrigger: {trigger: ".hero", start: "top top", end: "bottom top", scrub: true}});
     gsap.utils.toArray(".rv").forEach(function(el){
-      gsap.fromTo(el, {y: 42, opacity: 0}, {y: 0, opacity: 1, duration: 1, ease: "power3.out",
-        scrollTrigger: {trigger: el, start: "top 86%"}});
+      gsap.fromTo(el, {y: 36, opacity: 0}, {y: 0, opacity: 1, duration: 1, ease: "power3.out",
+        scrollTrigger: {trigger: el, start: "top 88%"}});
     });
     gsap.utils.toArray(".card").forEach(function(card, i){
-      gsap.fromTo(card, {y: 70, opacity: 0}, {y: 0, opacity: 1, duration: 1.05, ease: "power3.out", delay: (i % 2) * .08,
-        scrollTrigger: {trigger: card, start: "top 88%"}});
+      gsap.fromTo(card, {y: 54, opacity: 0}, {y: 0, opacity: 1, duration: 1.05, ease: "power3.out", delay: (i % 2) * .1,
+        scrollTrigger: {trigger: card, start: "top 90%"}});
     });
   }
 })();
