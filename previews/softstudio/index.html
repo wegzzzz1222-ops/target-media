@@ -63,9 +63,32 @@ header>*{pointer-events:auto}
 }
 #stage.grabbing{cursor:grabbing}
 #track{position:absolute;top:0;left:0;direction:ltr;display:flex;gap:0;
-  padding:0 2.2vw;height:100vh;will-change:transform}
-.niche{position:relative;flex:0 0 auto;height:100vh}
-.niche img.scene{display:block;height:100%;width:auto}
+  padding:0;width:100vw;height:100vh;align-items:center;justify-content:center;
+  transform-origin:0 0}
+body.animating #track{will-change:transform}
+.niche{position:relative;flex:0 0 auto;overflow:hidden;
+  width:min(calc(100vw / 6), calc(100vh * var(--ratio)));aspect-ratio:520/1350}
+.niche img.scene{display:block;width:100%;height:100%;transform-origin:50% 60%}
+/* طبقة توهج الكشاف: تحويم + وصول الكاميرا */
+.cone,.flicker{position:absolute;inset:0;pointer-events:none}
+.cone{opacity:0;transition:opacity .55s ease;inset:0 0 18% 0;
+  background:radial-gradient(58% 44% at 50% 26%, rgba(255,198,112,.75), rgba(255,170,80,.18) 46%, rgba(255,170,80,0) 72%)}
+.niche.lit .cone{opacity:.6}
+@media (hover:hover) and (pointer:fine){
+  .niche:hover .cone{opacity:.45}
+}
+/* وميض حياة خفيف جدًا في الخمول */
+.flicker{opacity:.07;animation:flick 7.5s ease-in-out infinite alternate;inset:0 0 32% 0;
+  background:radial-gradient(52% 40% at 50% 27%, rgba(255,186,96,.62), rgba(255,160,70,0) 70%)}
+.niche:nth-child(2) .flicker{animation-duration:8.6s;animation-delay:-2s}
+.niche:nth-child(3) .flicker{animation-duration:6.8s;animation-delay:-4s}
+.niche:nth-child(4) .flicker{animation-duration:9.3s;animation-delay:-1s}
+.niche:nth-child(5) .flicker{animation-duration:7.9s;animation-delay:-5s}
+.niche:nth-child(6) .flicker{animation-duration:8.2s;animation-delay:-3s}
+@keyframes flick{from{opacity:.045}to{opacity:.115}}
+body.animating .flicker{display:none}
+/* أثناء الزوم: المسرح فوق الستارة وتحت اللوحة */
+body.has-expanded #stage{z-index:85}
 .cap{position:absolute;left:0;right:0;top:79.6%;text-align:center;pointer-events:none;
   text-shadow:0 1px 8px rgba(0,0,0,.95),0 0 22px rgba(0,0,0,.8)}
 .cap-en{display:block;font-family:"Marcellus",serif;font-size:10px;letter-spacing:.26em;
@@ -77,9 +100,6 @@ header>*{pointer-events:auto}
   background:radial-gradient(90% 90% at 58% 50%, rgba(5,4,3,.42) 0%, rgba(2,2,1,.78) 100%);
   transition:opacity .55s ease}
 #scrim.on{opacity:1;pointer-events:auto}
-.niche-clone{position:fixed;z-index:80;margin:0;will-change:left,top,width,height}
-.niche-clone img.scene{display:block;width:100%;height:100%}
-.niche-clone .cap{display:none}
 
 /* ---------- عنوان المجموعة: صغير وهادي زي المرجع ---------- */
 .title-block{position:fixed;left:4.5vw;bottom:4.4vh;z-index:60;direction:ltr;text-align:left;
@@ -93,23 +113,32 @@ body.has-expanded .title-block,body.has-expanded .credit{opacity:0;pointer-event
 body.hint-done .t-hint{opacity:0}
 
 /* ---------- لوحة المنتج الموسّع: نص هادي فقط ---------- */
-#panel{position:fixed;left:6vw;top:50%;transform:translateY(-50%);width:min(29vw,380px);
+#panel{position:fixed;left:6vw;top:50%;transform:translateY(-50%);width:min(27vw,360px);
   z-index:95;direction:rtl;text-align:left;opacity:0;visibility:hidden}
 #panel.show{opacity:1;visibility:visible}
-.p-kicker{font-size:10.5px;font-weight:700;color:var(--amber);margin-bottom:14px}
+/* كشف سطور بقناع: كل سطر داخل غلاف قصّ */
+#panel .rv{overflow:hidden;padding:.1em 2px;margin:-.1em -2px}
+#panel .rv-in{will-change:transform}
+#panel .rv-kicker{margin-bottom:14px}
+#panel .rv-ar{margin-top:9px}
+#panel .rv-desc{margin-top:13px}
+#panel .rv-price{margin-top:20px}
+#panel .rv-buy{margin-top:17px}
+#panel .rv-back{margin-top:15px}
+.p-kicker{font-size:10.5px;font-weight:700;color:var(--amber)}
 .p-name{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:43px;line-height:1.04;color:var(--ink);
   direction:ltr;text-align:left}
 .p-name em{font-style:italic;color:var(--amber)}
 .p-name .w{display:inline-block}
-.p-ar{font-family:"Amiri",serif;font-size:18px;color:#d8cbb2;margin-top:9px}
-.p-desc{font-size:13.5px;line-height:1.95;color:#c3b499;margin-top:13px;max-width:33ch}
-.p-price{margin-top:20px;font-size:16px;font-weight:700;color:var(--ink)}
+.p-ar{font-family:"Amiri",serif;font-size:18px;color:#d8cbb2}
+.p-desc{font-size:13.5px;line-height:1.95;color:#c3b499;max-width:33ch}
+.p-price{font-size:16px;font-weight:700;color:var(--ink)}
 .p-price .from{font-size:11px;font-weight:400;color:var(--muted);margin-inline-end:7px}
 .p-price s{font-size:12.5px;font-weight:400;color:var(--faint);margin-inline-start:8px}
-.p-buy{display:inline-block;margin-top:17px;font-size:13px;font-weight:700;color:var(--ink);
+.p-buy{display:inline-block;font-size:13px;font-weight:700;color:var(--ink);
   text-decoration:none;border-bottom:1px solid var(--amber);padding-bottom:3px;transition:color .3s}
 .p-buy:hover{color:var(--amber)}
-.p-back{display:block;margin-top:15px;font-size:12px;color:var(--muted);text-decoration:underline;
+.p-back{display:block;font-size:12px;color:var(--muted);text-decoration:underline;
   text-underline-offset:4px;transition:color .3s;text-align:left}
 .p-back:hover{color:var(--ink)}
 
@@ -150,28 +179,34 @@ body.has-expanded #mClose{display:grid}
   body{overflow-y:auto}
   header{padding:16px 5vw 0}
   .wordmark{font-size:.82rem}
+  .pill{position:absolute;top:48px;left:50%;transform:translateX(-50%)}
+  body.has-expanded{overflow:hidden}
   .h-icons{display:none}
   .pill a,.pill button{padding:4px 11px;font-size:.72rem}
   #stage{position:relative;inset:auto;overflow:visible;cursor:auto;touch-action:auto}
   #track{position:relative;top:auto;left:auto;direction:rtl;display:grid;
-    grid-template-columns:1fr 1fr;gap:10px;padding:86px 10px 26px;height:auto;transform:none!important}
-  .niche{height:auto}
-  .niche img.scene{width:100%;height:auto}
+    grid-template-columns:1fr 1fr;gap:10px;padding:86px 10px 26px;height:auto;width:auto}
+  .niche{width:auto;height:auto}
+  .niche img.scene{width:100%;height:100%}
   .cap{top:79.6%}
   .cap-en{font-size:8px;letter-spacing:.18em}
   .cap-ar{font-size:9.5px}
   .title-block{position:relative;left:auto;bottom:auto;padding:0 6vw 8px;margin-top:-64px}
   .title-block h1{font-size:27px}
   .credit{position:relative;right:auto;bottom:auto;padding:0 6vw 20px}
-  #panel{left:6vw;right:6vw;width:auto;top:auto;transform:none;text-align:center;
-    max-height:44vh;overflow-y:auto}
+  #panel{left:0;right:0;bottom:0;width:auto;top:auto;transform:none;text-align:center;
+    max-height:54vh;overflow-y:auto;padding:30px 6vw calc(16px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top, rgba(4,3,2,.94) 58%, rgba(4,3,2,0))}
   #panel .p-desc{margin-inline:auto}
+  #panel .p-buy{display:inline-block}
   .p-back{text-align:center}
-  .p-name{font-size:34px}
+  .p-name{font-size:34px;text-align:center}
+  .p-ar,.p-desc,.p-price{text-align:center}
   #mClose{top:64px;right:14px}
 }
 @media (prefers-reduced-motion: reduce){
-  #scrim,.title-block,.t-hint{transition:none}
+  #scrim,.title-block,.t-hint,.cone{transition:none}
+  .flicker{animation:none;opacity:.05}
 }
 </style>
 </head>
@@ -204,13 +239,13 @@ body.has-expanded #mClose{display:grid}
 </div>
 
 <aside id="panel" aria-hidden="true">
-  <div class="p-kicker" id="pCat"></div>
-  <h2 class="p-name" id="pName"></h2>
-  <div class="p-ar" id="pAr"></div>
-  <p class="p-desc" id="pDesc"></p>
-  <div class="p-price" id="pPrice"></div>
-  <a class="p-buy" id="pBuy" href="#" target="_blank" rel="noopener">اشتريها من المتجر الرسمي ←</a>
-  <button type="button" class="p-back" id="pBack">رجوع للمجموعة</button>
+  <div class="rv rv-kicker"><div class="rv-in p-kicker" id="pCat"></div></div>
+  <div class="rv"><h2 class="rv-in p-name" id="pName"></h2></div>
+  <div class="rv rv-ar"><div class="rv-in p-ar" id="pAr"></div></div>
+  <div class="rv rv-desc"><p class="rv-in p-desc" id="pDesc"></p></div>
+  <div class="rv rv-price"><div class="rv-in p-price" id="pPrice"></div></div>
+  <div class="rv rv-buy"><a class="rv-in p-buy" id="pBuy" href="#" target="_blank" rel="noopener">اشتريها من المتجر الرسمي ←</a></div>
+  <div class="rv rv-back"><button type="button" class="rv-in p-back" id="pBack">رجوع للمجموعة</button></div>
 </aside>
 
 <button type="button" id="mClose" aria-label="إغلاق">✕</button>
@@ -266,6 +301,7 @@ body.has-expanded #mClose{display:grid}
     n.setAttribute("data-i", i);
     n.innerHTML =
       '<img class="scene" src="' + p.img + '" alt="' + p.ar + '"' + (i > 2 ? ' loading="lazy"' : '') + '>' +
+      '<div class="cone" aria-hidden="true"></div><div class="flicker" aria-hidden="true"></div>' +
       '<figcaption class="cap"><span class="cap-en">' + p.en + '</span>' +
       '<span class="cap-ar">' + p.ar + '</span></figcaption>';
     track.appendChild(n);
@@ -277,16 +313,30 @@ body.has-expanded #mClose{display:grid}
   var stage = document.getElementById("stage");
   var scrim = document.getElementById("scrim");
   var expanded = null, animating = false, expandAt = 0;
-  var pan = { tx: 0, min: 0, dragging: false, startX: 0, startTx: 0,
+  var pan = { tx: 0, min: -64, max: 64, dragging: false, startX: 0, startTx: 0,
               moved: 0, vel: 0, lastT: 0, lastMoveX: 0, downTarget: null };
   var xTo = null, skewTo = null, lastBlur = -1, lastX = 0;
+  var springTween = null, wheelSpringT = null;
 
-  function hardClamp(v){ return Math.max(pan.min, Math.min(0, v)); }
+  function hardClamp(v){ return Math.max(pan.min, Math.min(pan.max, v)); }
   function computeBounds(){
     if (isMobile()) return;
-    pan.min = Math.min(0, window.innerWidth - track.scrollWidth);
     pan.tx = hardClamp(pan.tx);
-    if (xTo) xTo(pan.tx);
+  }
+  /* الصف كله ظاهر في الراحة: أي إزاحة صغيرة للمسة، ثم عودة ناعمة لصفر */
+  function springBack(){
+    if (isMobile()) return;
+    if (!hasGsap || reduced){ pan.tx = 0; applyTx(); return; }
+    if (springTween) springTween.kill();
+    springTween = gsap.to(pan, { tx: 0, duration: 0.95, ease: "power3.out",
+      delay: 0.12, onUpdate: applyTx });
+  }
+  function peek(dir){ /* dir=+1: إظهار اليمين (إزاحة سالبة) */
+    if (!hasGsap || reduced || isMobile()) return;
+    if (springTween) springTween.kill();
+    springTween = gsap.timeline()
+      .to(pan, { tx: dir * -52, duration: 0.4, ease: "power2.out", onUpdate: applyTx })
+      .to(pan, { tx: 0, duration: 0.85, ease: "power3.inOut", onUpdate: applyTx }, "+=0.15");
   }
   if (hasGsap && !reduced){
     gsap.set(track, { x: 0 });
@@ -327,7 +377,10 @@ body.has-expanded #mClose{display:grid}
   }
 
   stage.addEventListener("pointerdown", function(e){
-    if (isMobile() || expanded !== null || animating) return;
+    if (animating) return;
+    if (expanded !== null){ collapse(); return; }
+    if (isMobile()) return;
+    if (springTween){ springTween.kill(); springTween = null; }
     pan.dragging = true; pan.moved = 0; pan.vel = 0;
     pan.startX = e.clientX; pan.startTx = pan.tx;
     pan.lastMoveX = e.clientX; pan.lastT = performance.now();
@@ -358,9 +411,8 @@ body.has-expanded #mClose{display:grid}
     if (pan.moved < 7 && expanded === null){
       var nEl = pan.downTarget && pan.downTarget.closest ? pan.downTarget.closest(".niche") : null;
       if (nEl){ pan.downTarget = null; expand(parseInt(nEl.getAttribute("data-i"), 10)); return; }
-    } else if (!reduced){
-      pan.tx = hardClamp(pan.tx + pan.vel * 11);
-      applyTx();
+    } else {
+      springBack();
     }
     pan.downTarget = null;
   }
@@ -371,8 +423,11 @@ body.has-expanded #mClose{display:grid}
     e.preventDefault();
     document.body.classList.add("hint-done");
     var d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (springTween){ springTween.kill(); springTween = null; }
     pan.tx = hardClamp(pan.tx - d * 1.15);
     applyTx();
+    clearTimeout(wheelSpringT);
+    wheelSpringT = setTimeout(springBack, 380);
   }, { passive: false });
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape"){
@@ -381,9 +436,8 @@ body.has-expanded #mClose{display:grid}
       return;
     }
     if (expanded !== null || animating || isMobile()) return;
-    var step = window.innerWidth * 0.24;
-    if (e.key === "ArrowRight"){ pan.tx = hardClamp(pan.tx - step); applyTx(); }
-    else if (e.key === "ArrowLeft"){ pan.tx = hardClamp(pan.tx + step); applyTx(); }
+    if (e.key === "ArrowRight") peek(1);
+    else if (e.key === "ArrowLeft") peek(-1);
   });
 
   /* ---------- مؤشر مخصص ---------- */
@@ -395,15 +449,18 @@ body.has-expanded #mClose{display:grid}
     window.addEventListener("pointermove", function(e){
       cxTo(e.clientX); cyTo(e.clientY);
       var lbl = cursorEl.querySelector(".lbl");
-      if (e.target.closest && e.target.closest(".niche")){ cursorEl.classList.add("is-hover"); lbl.textContent = "دوس للعرض"; }
+      if (expanded !== null){ cursorEl.classList.add("is-hover"); lbl.textContent = "إغلاق"; }
+      else if (e.target.closest && e.target.closest(".niche")){ cursorEl.classList.add("is-hover"); lbl.textContent = "دوس للعرض"; }
       else { cursorEl.classList.remove("is-hover"); lbl.textContent = "اسحب"; }
       cursorEl.style.opacity = (e.target.closest && e.target.closest("#stage")) ? "1" : "0";
     });
   } else if (cursorEl){ cursorEl.style.display = "none"; }
 
-  /* ---------- التوسيع والطي: نفس صورة المشهد تكبر ---------- */
+  /* ---------- التوسيع والطي: حركة كاميرا واحدة على المسار نفسه ---------- */
   var panel = document.getElementById("panel");
-  var clone = null, homeRect = null, tl = null;
+  var tl = null, camImg = null, camCone = null, camCap = null, camOthers = [];
+  var lastBlurV = -1;
+  var FXF = 0.50, FYF = 0.60; /* نقطة المنتج داخل صورة المشهد (من هندسة التركيب) */
 
   function splitName(en){
     var parts = en.split(" ");
@@ -426,109 +483,180 @@ body.has-expanded #mClose{display:grid}
     document.getElementById("pBuy").href = STORE + p.handle;
   }
 
-  function targetRect(){
-    var vw = window.innerWidth, vh = window.innerHeight, ratio = 520 / 1350;
-    if (isMobile()){
-      var h = vh * 0.50, w = h * ratio;
-      return { left: (vw - w) / 2, top: vh * 0.075, width: w, height: h };
+  /* هدف الكاميرا: نقطة المنتج في إحداثيات المسار + مقياس ونقطة هبوط على الشاشة */
+  function camTargets(i){
+    var niche = niches[i];
+    var vw = window.innerWidth, vh = window.innerHeight, mob = isMobile();
+    var px = niche.offsetLeft + niche.offsetWidth * FXF;
+    var py = niche.offsetTop + niche.offsetHeight * FYF;
+    var S = mob ? (vh * 1.5) / niche.offsetHeight
+                : (vw * 0.58) / niche.offsetWidth;
+    var TX = vw * (mob ? 0.50 : 0.615);
+    var TY = vh * (mob ? 0.38 : 0.52);
+    return { px: px, py: py, S: S, fx: TX - px, fy: TY - py };
+  }
+
+  /* ضبابية حركة عند ذروة السرعة فقط: غلاف جيبي صفر عند الطرفين.
+     تُطبق على صورة المحراب المسافر وحده — طبقة صغيرة بدل المسار كله (أداء) */
+  function blurTick(){
+    if (!tl || !camImg) return;
+    var p = tl.progress();
+    var b = Math.sin(Math.min(1, Math.max(0, p)) * Math.PI) * 2.0;
+    var q = Math.round(b * 4) / 4;
+    if (q !== lastBlurV){
+      lastBlurV = q;
+      camImg.style.filter = q > 0.2 ? "blur(" + q + "px)" : "";
     }
-    var th = vh * 0.92, tw = th * ratio;
-    return { left: vw * 0.575 - tw / 2, top: (vh - th) / 2, width: tw, height: th };
+  }
+
+  /* قفل تمرير الصفحة على الموبايل أثناء الزوم (الجسم مثبّت، يُستعاد مكانه بعدها) */
+  var savedScrollY = 0, scrollLocked = false;
+  function lockScroll(){
+    if (!isMobile() || scrollLocked) return;
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    var b = document.body.style;
+    b.position = "fixed"; b.top = (-savedScrollY) + "px"; b.left = "0"; b.right = "0";
+    scrollLocked = true;
+  }
+  function unlockScroll(){
+    if (!scrollLocked) return;
+    var b = document.body.style;
+    b.position = ""; b.top = ""; b.left = ""; b.right = "";
+    scrollLocked = false;
+    window.scrollTo(0, savedScrollY);
   }
 
   function expand(i){
     if (animating || expanded !== null) return;
-    animating = true; expanded = i; expandAt = performance.now();
+    animating = true; expanded = i;
     document.body.classList.add("hint-done");
-    var src = niches[i];
-    homeRect = src.getBoundingClientRect();
+    if (springTween){ springTween.kill(); springTween = null; }
+    lockScroll();
+    var niche = niches[i];
+    camImg = niche.querySelector("img.scene");
+    camCone = niche.querySelector(".cone");
+    camCap = niche.querySelector(".cap");
+    camOthers = niches.filter(function(_, j){ return j !== i; });
     fillPanel(PRODUCTS[i]);
-    clone = src.cloneNode(true);
-    clone.classList.add("niche-clone");
-    clone.removeAttribute("data-i");
-    clone.style.left = homeRect.left + "px";
-    clone.style.top = homeRect.top + "px";
-    clone.style.width = homeRect.width + "px";
-    clone.style.height = homeRect.height + "px";
-    document.body.appendChild(clone);
-    src.style.visibility = "hidden";
-    document.body.classList.add("has-expanded");
+    document.body.classList.add("has-expanded", "animating");
     scrim.classList.add("on");
-    var t = targetRect();
-    if (isMobile()){
-      panel.style.top = (t.top + t.height + 16) + "px";
-    } else {
-      panel.style.top = "";
-    }
     panel.classList.add("show");
     panel.setAttribute("aria-hidden", "false");
-    clone.style.cursor = "zoom-out";
-    var others = niches.filter(function(_, j){ return j !== i; });
+    var t = camTargets(i);
 
     if (hasGsap && !reduced){
+      var startScale = gsap.getProperty(camImg, "scaleX") || 1;
+      gsap.set(track, { transformOrigin: t.px + "px " + t.py + "px" });
+      var rvIns = panel.querySelectorAll(".rv-in");
       tl = gsap.timeline({ defaults: { ease: "power4.inOut" },
-        onComplete: function(){ animating = false; },
+        onUpdate: blurTick,
+        onComplete: function(){
+          animating = false;
+          if (camImg) camImg.style.filter = ""; lastBlurV = -1;
+          document.body.classList.remove("animating");
+        },
         onReverseComplete: function(){ restore(); } });
-      tl.to(clone, { left: t.left, top: t.top, width: t.width, height: t.height, duration: 1.1 }, 0)
-        .to(others, { autoAlpha: 0, x: function(idx, el){ return isMobile() ? 0 : (niches.indexOf(el) < i ? -60 : 60); }, duration: 0.5, ease: "power2.out" }, 0)
-        .fromTo(panel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45, ease: "power2.out" }, 0.5)
-        .fromTo("#panel .p-kicker", { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: "power3.out" }, 0.58)
-        .fromTo("#pName .w", { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.05, ease: "power3.out" }, 0.64)
-        .fromTo(["#panel .p-ar", "#panel .p-desc"], { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, stagger: 0.06, ease: "power3.out" }, 0.8)
-        .fromTo(["#panel .p-price", "#panel .p-buy", "#panel .p-back"], { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, stagger: 0.06, ease: "power3.out" }, 0.92);
+      /* الكاميرا: المسار كله يتقاس ويتحرك — المحراب نفسه يكبر حتى يملأ المسرح */
+      tl.to(track, { x: t.fx, y: t.fy, scaleX: t.S, scaleY: t.S, skewX: 0, duration: 1.3 }, 0)
+        /* عمق: محتوى المشهد يتقدم بمعدل مختلف قليلًا عن إطار المحراب */
+        .fromTo(camImg, { scale: startScale, transformOrigin: "50% 60%" },
+          { scale: 1.055, duration: 1.3, ease: "power4.inOut", overwrite: "auto" }, 0)
+        /* الكشاف يسطع كلما وصلت الكاميرا */
+        .to(camCone, { opacity: 0.6, duration: 1.3, ease: "power2.inOut" }, 0)
+        .to(camCap, { autoAlpha: 0, duration: 0.3, ease: "power1.out" }, 0)
+        /* الجيران ينسحبون خارج الكادر ثم يذوبون في العتمة */
+        .to(camOthers, { autoAlpha: 0, duration: 0.55, ease: "power2.inOut" }, 0.72)
+        /* اللوحة بعد هبوط الكاميرا: سطور بقناع، بتتابع صغير */
+        .fromTo(panel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "power2.out" }, 0.98)
+        .fromTo(rvIns, { yPercent: 118 }, { yPercent: 0, duration: 0.55, ease: "power3.out", stagger: 0.06 }, 1.04);
+    } else if (hasGsap && reduced){
+      gsap.set(track, { transformOrigin: t.px + "px " + t.py + "px",
+        x: t.fx, y: t.fy, scaleX: t.S, scaleY: t.S, skewX: 0 });
+      gsap.set(camOthers, { autoAlpha: 0 });
+      gsap.set(camCap, { autoAlpha: 0 });
+      niche.classList.add("lit");
+      gsap.set(panel, { autoAlpha: 1 });
+      animating = false;
+      document.body.classList.remove("animating");
     } else {
-      clone.style.transition = "left .9s cubic-bezier(.7,0,.2,1), top .9s cubic-bezier(.7,0,.2,1), width .9s cubic-bezier(.7,0,.2,1), height .9s cubic-bezier(.7,0,.2,1)";
-      clone.style.left = t.left + "px"; clone.style.top = t.top + "px";
-      clone.style.width = t.width + "px"; clone.style.height = t.height + "px";
-      others.forEach(function(n){ n.style.transition = "opacity .45s"; n.style.opacity = 0; });
-      panel.style.transition = "opacity .5s .3s"; panel.style.opacity = 1;
-      setTimeout(function(){ animating = false; }, 950);
+      /* بدون GSAP: نفس حركة الكاميرا بانتقال CSS على المسار */
+      track.style.transformOrigin = t.px + "px " + t.py + "px";
+      track.style.transition = "transform 1.15s cubic-bezier(.77,0,.18,1)";
+      track.style.transform = "translate(" + t.fx + "px," + t.fy + "px) scale(" + t.S + ")";
+      camOthers.forEach(function(n){ n.style.transition = "opacity .5s ease .55s"; n.style.opacity = 0; });
+      if (camCap) camCap.style.opacity = 0;
+      niche.classList.add("lit");
+      setTimeout(function(){ animating = false; document.body.classList.remove("animating"); }, 1200);
     }
   }
 
   function restore(){
-    if (clone){ clone.remove(); clone = null; }
-    if (expanded !== null && niches[expanded]) niches[expanded].style.visibility = "";
-    niches.forEach(function(n){ n.style.opacity = ""; n.style.transition = ""; });
-    if (hasGsap) gsap.set(niches, { clearProps: "opacity,visibility,transform" });
+    if (tl){ tl.kill(); tl = null; }
+    if (camImg) camImg.style.filter = "";
+    track.style.filter = ""; lastBlurV = -1;
+    unlockScroll();
+    track.style.transition = ""; track.style.transform = "";
+    niches.forEach(function(n){
+      n.style.opacity = ""; n.style.transition = "";
+      n.classList.remove("lit");
+    });
+    if (hasGsap){
+      gsap.set(track, { x: pan.tx, y: 0, scaleX: 1, scaleY: 1, skewX: 0 });
+      gsap.set(niches, { clearProps: "opacity,visibility,transform" });
+      gsap.set(panel.querySelectorAll(".rv-in"), { clearProps: "transform" });
+      gsap.set(panel, { clearProps: "opacity,visibility" });
+      if (camImg) gsap.set(camImg, { scale: 1 });
+      if (camCone) gsap.set(camCone, { clearProps: "opacity" });
+    }
     panel.classList.remove("show");
     panel.setAttribute("aria-hidden", "true");
-    panel.style.opacity = ""; panel.style.transition = ""; panel.style.top = "";
     scrim.classList.remove("on");
-    document.body.classList.remove("has-expanded");
-    if (tl){ tl.kill(); tl = null; }
-    expanded = null; animating = false; homeRect = null;
+    document.body.classList.remove("has-expanded", "animating");
+    camImg = null; camCone = null; camCap = null; camOthers = [];
+    expanded = null; animating = false;
+    springBack();
   }
 
   function collapse(){
     if (animating || expanded === null) return;
     animating = true;
+    document.body.classList.add("animating");
     if (tl && hasGsap && !reduced){
-      tl.timeScale(1.3).reverse();
-    } else if (clone && homeRect){
-      clone.style.transition = "left .8s cubic-bezier(.7,0,.2,1), top .8s cubic-bezier(.7,0,.2,1), width .8s cubic-bezier(.7,0,.2,1), height .8s cubic-bezier(.7,0,.2,1)";
-      clone.style.left = homeRect.left + "px"; clone.style.top = homeRect.top + "px";
-      clone.style.width = homeRect.width + "px"; clone.style.height = homeRect.height + "px";
-      panel.style.transition = "opacity .25s"; panel.style.opacity = 0;
-      setTimeout(restore, 850);
-    } else {
+      /* الرحلة نفسها بالعكس: اللوحة تغادر أولًا ثم الكاميرا تنسحب */
+      tl.timeScale(1).reverse();
+    } else if (hasGsap && reduced){
       restore();
+    } else {
+      track.style.transition = "transform 1s cubic-bezier(.77,0,.18,1)";
+      track.style.transform = "translate(" + pan.tx + "px,0px) scale(1)";
+      panel.classList.remove("show");
+      setTimeout(restore, 1020);
     }
   }
 
   document.getElementById("pBack").addEventListener("click", collapse);
   document.getElementById("mClose").addEventListener("click", collapse);
-  scrim.addEventListener("click", collapse);
-  document.addEventListener("click", function(e){
-    if (performance.now() - expandAt < 450) return;
-    if (clone && e.target.closest && e.target.closest(".niche-clone")) collapse();
-  });
   niches.forEach(function(n){
     n.addEventListener("click", function(){
       if (!isMobile() || expanded !== null || animating) return;
       expand(parseInt(n.getAttribute("data-i"), 10));
     });
   });
+
+  /* تحويم ديسكتوب: رفع خفيف لنور المحراب وحضور المنتج */
+  if (window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+    niches.forEach(function(n){
+      var img = n.querySelector("img.scene");
+      n.addEventListener("mouseenter", function(){
+        if (!hasGsap || reduced || isMobile() || expanded !== null || animating) return;
+        gsap.to(img, { scale: 1.03, duration: 0.6, ease: "power2.out", overwrite: "auto", transformOrigin: "50% 60%" });
+      });
+      n.addEventListener("mouseleave", function(){
+        if (!hasGsap || reduced || isMobile() || expanded !== null || animating) return;
+        gsap.to(img, { scale: 1, duration: 0.6, ease: "power2.out", overwrite: "auto", transformOrigin: "50% 60%" });
+      });
+    });
+  }
 
   /* ---------- قصة البراند والتنقل ---------- */
   var story = document.getElementById("story");
@@ -548,7 +676,10 @@ body.has-expanded #mClose{display:grid}
   });
 
   window.addEventListener("resize", function(){
-    if (expanded !== null){ if (tl){ tl.kill(); tl = null; } restore(); }
+    if (expanded !== null){ restore(); }
+    else if (hasGsap && !animating){
+      gsap.set(track, { x: isMobile() ? 0 : pan.tx, y: 0, scaleX: 1, scaleY: 1, skewX: 0 });
+    }
     computeBounds();
   });
   window.addEventListener("load", computeBounds);
