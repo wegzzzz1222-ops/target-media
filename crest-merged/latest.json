@@ -1,0 +1,11 @@
+{
+  "version": "1.5.0",
+  "notes": "Crest Merged 1.5.0 \u2014 first build with the in-place update channel (tauri-plugin-updater, own feed + signing key). Install once manually; later versions arrive as in-place updates.",
+  "pub_date": "2026-12-28T18:35:10Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUT1NZRUhDSitqdXlFbzdCeFEvTkxrcG9mMVFSbGpwNStiYVBhUGJCUnRYN21mUmlUbzNJQ0lSNDk2OHl1a25nYkVDOVhBSndFdUJZVHk3RGVJRnhyR09KV0ZoKytNOFFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDgyODM0CWZpbGU6Q3Jlc3QgTWVyZ2VkXzEuNS4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjUuMAo3ZEpLWEN0RkV0dWNaQUlLVDJuZ3puYXlTb0RtOTlhb2YzYzJLTGtjMUJvNUFtVXRWYTFXMHZnVk15R3phcDE5L05GbmUzbDVSRWEwK251a2JvcC9DZz09Cg==",
+      "url": "https://wegzzzz1222-ops.github.io/target-media/crest-merged/Crest%20Merged_1.5.0_x64-setup.exe"
+    }
+  }
+}
